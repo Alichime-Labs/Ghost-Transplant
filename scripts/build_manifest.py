@@ -103,10 +103,12 @@ def cond_sources(cfg, s, K=1):
     g = H + [[r, -c] for r, c in N]
     gX = P + [[r, -c] for r, c in N]
     gnull = N + [[r, -c] for r, c in Q]
+    # Every control is norm-matched, tensor by tensor, to g itself - not to its own
+    # difference vector, which would be a no-op.
     return {
         'g': (g, g, None),
-        'gX': (gX, gX, None),
-        'gnull': (gnull, gnull, None),
+        'gX': (gX, g, None),
+        'gnull': (gnull, g, None),
         'noise': ([], g, 1234 + s + 17 * K),
     }
 
@@ -181,7 +183,7 @@ if __name__ == '__main__':
     cfg['tag'] = cfg.get('tag', args.mode)
     seeds = [int(x) for x in args.seeds.split(',')]
     lambdas = cfg['lambdas']
-    if args.mode == 'main':
+    if args.mode in ('main', 'k'):
         sel = json.load(open(args.lambda_file))
         lambdas = {k: v['lambda'] for k, v in sel.items()}
     build(args.mode, cfg, seeds, lambdas, args.out)

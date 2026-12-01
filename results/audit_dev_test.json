@@ -1,0 +1,167 @@
+{
+ "input_isolation": {
+  "pass": true,
+  "detail": {
+   "train_seeds": 24,
+   "eval_seeds": [
+    4242
+   ],
+   "overlapping_pairs": [],
+   "n_bad": 0,
+   "holdout_size": 50000
+  }
+ },
+ "identical_relearn_batches": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "step_counts_and_seeds": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "relearn_base_weights_exact": {
+  "pass": true,
+  "detail": {
+   "mismatched": [],
+   "n": 0
+  }
+ },
+ "control_norms_match": {
+  "pass": false,
+  "detail": {
+   "max_rel_mismatch": null,
+   "per_seed": {}
+  }
+ },
+ "weight_scale_reported": {
+  "pass": true,
+  "detail": {
+   "mean_ratio_to_R": null,
+   "per_seed": {}
+  }
+ },
+ "seed_independence": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "censoring_recorded": {
+  "pass": true,
+  "detail": {
+   "R": [
+    0,
+    2
+   ],
+   "g_l0.05": [
+    0,
+    1
+   ],
+   "g_l0.1": [
+    0,
+    1
+   ],
+   "g_l0.2": [
+    0,
+    1
+   ],
+   "g_l0.35": [
+    0,
+    1
+   ],
+   "g_l0.7": [
+    0,
+    1
+   ],
+   "gX_l0.05": [
+    0,
+    1
+   ],
+   "gX_l0.1": [
+    0,
+    1
+   ],
+   "gX_l0.2": [
+    0,
+    1
+   ],
+   "gX_l0.35": [
+    0,
+    1
+   ],
+   "gX_l0.7": [
+    0,
+    1
+   ],
+   "gnull_l0.05": [
+    0,
+    1
+   ],
+   "gnull_l0.1": [
+    0,
+    1
+   ],
+   "gnull_l0.2": [
+    0,
+    1
+   ],
+   "gnull_l0.35": [
+    0,
+    1
+   ],
+   "gnull_l0.7": [
+    0,
+    1
+   ],
+   "noise_l0.05": [
+    0,
+    1
+   ],
+   "noise_l0.1": [
+    0,
+    1
+   ],
+   "noise_l0.2": [
+    0,
+    1
+   ],
+   "noise_l0.35": [
+    0,
+    1
+   ]
+  }
+ },
+ "h1_censoring_sensitivity": {
+  "pass": true,
+  "detail": {
+   "noise": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "gX": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "R": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "gnull": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   }
+  }
+ }
+}

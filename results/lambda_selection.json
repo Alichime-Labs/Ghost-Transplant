@@ -1,0 +1,286 @@
+{
+ "g": {
+  "lambda": 0.1,
+  "B_guard_met": true,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": [
+   {
+    "lambda": 0.05,
+    "median_steps": 315.0,
+    "censored": 0,
+    "steps": [
+     315,
+     335,
+     275
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.1,
+    "median_steps": 260.0,
+    "censored": 0,
+    "steps": [
+     250,
+     260,
+     485
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.2,
+    "median_steps": 285.0,
+    "censored": 0,
+    "steps": [
+     235,
+     285,
+     335
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.35,
+    "median_steps": 330.0,
+    "censored": 0,
+    "steps": [
+     290,
+     335,
+     330
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.7,
+    "median_steps": 140.0,
+    "censored": 0,
+    "steps": [
+     210,
+     125,
+     140
+    ],
+    "B_drop_pp": -14.192708333333334,
+    "B_ok": false
+   }
+  ]
+ },
+ "noise": {
+  "lambda": 0.2,
+  "B_guard_met": true,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": [
+   {
+    "lambda": 0.05,
+    "median_steps": 285.0,
+    "censored": 0,
+    "steps": [
+     325,
+     285,
+     280
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.1,
+    "median_steps": 280.0,
+    "censored": 0,
+    "steps": [
+     265,
+     280,
+     435
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.2,
+    "median_steps": 270.0,
+    "censored": 0,
+    "steps": [
+     270,
+     245,
+     330
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.35,
+    "median_steps": 305.0,
+    "censored": 0,
+    "steps": [
+     240,
+     305,
+     335
+    ],
+    "B_drop_pp": -1.0416666666666667,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.7,
+    "median_steps": 230.0,
+    "censored": 0,
+    "steps": [
+     210,
+     230,
+     250
+    ],
+    "B_drop_pp": -73.2421875,
+    "B_ok": false
+   }
+  ]
+ },
+ "gX": {
+  "lambda": 0.1,
+  "B_guard_met": true,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": [
+   {
+    "lambda": 0.05,
+    "median_steps": 315.0,
+    "censored": 0,
+    "steps": [
+     315,
+     280,
+     315
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.1,
+    "median_steps": 280.0,
+    "censored": 0,
+    "steps": [
+     280,
+     270,
+     300
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.2,
+    "median_steps": 305.0,
+    "censored": 0,
+    "steps": [
+     305,
+     215,
+     325
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.35,
+    "median_steps": 375.0,
+    "censored": 0,
+    "steps": [
+     255,
+     375,
+     380
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.7,
+    "median_steps": 185.0,
+    "censored": 0,
+    "steps": [
+     170,
+     205,
+     185
+    ],
+    "B_drop_pp": -19.856770833333332,
+    "B_ok": false
+   }
+  ]
+ },
+ "gnull": {
+  "lambda": 0.35,
+  "B_guard_met": true,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": [
+   {
+    "lambda": 0.05,
+    "median_steps": 325.0,
+    "censored": 0,
+    "steps": [
+     380,
+     260,
+     325
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.1,
+    "median_steps": 315.0,
+    "censored": 0,
+    "steps": [
+     315,
+     260,
+     395
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.2,
+    "median_steps": 285.0,
+    "censored": 0,
+    "steps": [
+     285,
+     275,
+     325
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.35,
+    "median_steps": 210.0,
+    "censored": 0,
+    "steps": [
+     210,
+     210,
+     225
+    ],
+    "B_drop_pp": 0.0,
+    "B_ok": true
+   },
+   {
+    "lambda": 0.7,
+    "median_steps": 195.0,
+    "censored": 0,
+    "steps": [
+     225,
+     165,
+     195
+    ],
+    "B_drop_pp": -19.401041666666668,
+    "B_ok": false
+   }
+  ]
+ }
+}

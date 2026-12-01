@@ -207,3 +207,51 @@ and g_null (0.60), but only 0.71 of the noise control with a CI that includes 1,
 B (51.3% vs 100%), which fails H1's B guard. The transplant is therefore not yet evidence of a
 transferred skill: lambda=1 is the destruction regime. The dev sweep (lambda 0.05-0.7) is the
 first test of the B-preserving regime.
+
+### Corrective entry: control norm matching was a no-op for g_X and g_null
+
+The audit check `control_norms_match` failed on the dev manifests, which exposed a real bug:
+`cond_sources` passed each control's own difference vector as its normalization reference
+(`gX -> gX`, `gnull -> gnull`), so `combine_weights` rescaled each tensor to the norm of a
+vector that was already the vector being added: a no-op. The preregistration says g_X and
+g_null are norm-matched to **g**, tensor by tensor. Fixed in `scripts/build_manifest.py`
+(`gX -> g`, `gnull -> g`), and every affected dev run was deleted and is being re-run.
+
+Affected: all `m_s2*_re_gX_l*` and `m_s2*_re_gnull_l*` dev runs (deleted), and the six
+lambda=1 pilot runs `c7_s{0,9,10}_p0_re_{gX,gnull}` (kept only as pilot evidence, to be
+re-run; their numbers in the entry above are therefore unmatched-scale and must not be quoted
+as norm-matched controls). Unaffected: `g` (reference equals itself by construction), `noise`
+(its reference was already g), `R`, H and N.
+
+### Lambda selection on dev seeds (21, 22, 23), 78 runs
+
+B-preservation guard: mean B step-0 accuracy within 5 pp of R. B@0 stayed at 100.0% for every
+condition up to lambda=0.35 (drops of 0.0 pp), so the guard only binds at lambda=0.7, where g
+loses 14.2 pp, g_X 19.9 pp, g_null 19.4 pp and noise 73.2 pp of B.
+
+| condition | selected lambda | median steps (dev) | per-seed steps |
+|---|---|---|---|
+| R (no transplant) | - | 290 | [370, 275, 290] |
+| g | 0.1 | 260 | [250, 260, 485] |
+| noise | 0.2 | 270 | [270, 245, 330] |
+| g_X | 0.1 | 280 | [280, 270, 300] |
+| g_null | 0.35 | 210 | [210, 210, 225] |
+
+Matched-lambda medians (same lambda for every condition, from the same sweep):
+
+| lambda | g | noise | g_X | g_null |
+|---|---|---|---|---|
+| 0.05 | 315 | 285 | 315 | 325 |
+| 0.1 | 260 | 280 | 280 | 315 |
+| 0.2 | 285 | 270 | 305 | 285 |
+| 0.35 | 330 | 305 | 375 | 210 |
+| 0.7 (B broken) | 140 | 230 | 185 | 195 |
+
+Two observations that matter for the main run. (1) In the B-preserving regime the transplant's
+advantage over R is small (260 vs 290, -10%) and not larger than the controls; the control
+built from two models that both learned C, g_null, is the fastest condition at its selected
+lambda (210, -28% vs R). (2) Relearning speed increases with lambda for *every* perturbation
+once B starts to break (lambda=0.7: g 140, gnull 195, gX 185, noise 230, all with B drop
+>=14 pp), which is the destruction regime, not evidence of transfer. The main run therefore
+uses the selected lambdas above and the preregistered rules decide H1; the matched-lambda
+numbers above are reported as context, not as a decision.

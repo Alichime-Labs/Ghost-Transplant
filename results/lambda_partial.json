@@ -1,0 +1,73 @@
+{
+ "g": {
+  "lambda": 0.05,
+  "B_guard_met": false,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": [
+   {
+    "lambda": 0.05,
+    "median_steps": 315.0,
+    "censored": 0,
+    "steps": [
+     315
+    ],
+    "B_drop_pp": NaN,
+    "B_ok": false
+   },
+   {
+    "lambda": 0.1,
+    "median_steps": 250.0,
+    "censored": 0,
+    "steps": [
+     250
+    ],
+    "B_drop_pp": NaN,
+    "B_ok": false
+   },
+   {
+    "lambda": 0.2,
+    "median_steps": 235.0,
+    "censored": 0,
+    "steps": [
+     235
+    ],
+    "B_drop_pp": NaN,
+    "B_ok": false
+   }
+  ]
+ },
+ "noise": {
+  "lambda": null,
+  "B_guard_met": false,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": []
+ },
+ "gX": {
+  "lambda": null,
+  "B_guard_met": false,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": []
+ },
+ "gnull": {
+  "lambda": null,
+  "B_guard_met": false,
+  "dev_seeds": [
+   21,
+   22,
+   23
+  ],
+  "table": []
+ }
+}

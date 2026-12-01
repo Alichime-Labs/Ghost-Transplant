@@ -1,1 +1,27 @@
-START m_s21_p0_Q
+START m_s21_p0_re_gX_l0.05
+DONE m_s21_p0_re_gX_l0.05 117.3s
+START m_s21_p0_re_gX_l0.7
+DONE m_s21_p0_re_gX_l0.7 70.4s
+START m_s21_p0_re_gnull_l0.35
+DONE m_s21_p0_re_gnull_l0.35 83.7s
+START m_s22_p0_re_g_l0.35
+DONE m_s22_p0_re_g_l0.35 88.8s
+START m_s22_p0_re_gX_l0.2
+DONE m_s22_p0_re_gX_l0.2 82.8s
+START m_s22_p0_re_gnull_l0.1
+DONE m_s22_p0_re_gnull_l0.1 96.0s
+START m_s22_p0_re_noise_l0.05
+DONE m_s22_p0_re_noise_l0.05 106.0s
+START m_s22_p0_re_noise_l0.7
+DONE m_s22_p0_re_noise_l0.7 78.6s
+START m_s23_p0_re_g_l0.1
+DONE m_s23_p0_re_g_l0.1 178.7s
+START m_s23_p0_re_gX_l0.05
+DONE m_s23_p0_re_gX_l0.05 118.1s
+START m_s23_p0_re_gX_l0.7
+DONE m_s23_p0_re_gX_l0.7 73.1s
+START m_s23_p0_re_gnull_l0.35
+DONE m_s23_p0_re_gnull_l0.35 84.8s
+START m_s23_p0_re_noise_l0.2
+DONE m_s23_p0_re_noise_l0.2 117.3s
+shard finished

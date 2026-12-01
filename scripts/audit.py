@@ -87,13 +87,16 @@ for sp in specs:
         continue
     a = torch.load(wi, map_location='cpu', weights_only=False)
     b = torch.load(base, map_location='cpu', weights_only=False)
-    if sp['source']['terms']:
-        continue  # composed, checked below
+    if sp['source']['terms'] or sp['source'].get('noise_seed') is not None:
+        continue  # composed or perturbed, checked below
     if any(not torch.equal(a[k], b[k]) for k in a):
         src_bad.append(sp['run_id'])
 rec('relearn_base_weights_exact', not src_bad, {'mismatched': src_bad[:5], 'n': len(src_bad)})
 
-# ---- 4. norm matching of controls ----
+# ---- 4. norm matching of the *saved* transplants ----
+# Loads weights_init.pt of each relearning run, forms u = weights_init - R and checks the
+# per-tensor norms of u against the per-tensor norms of g = H - N, which is what every
+# condition is supposed to match.
 nm = {}
 for s in sorted({sp['exp_seed'] for sp in specs if sp['kind'] == 'relearn'}):
     pre = None
@@ -102,22 +105,31 @@ for s in sorted({sp['exp_seed'] for sp in specs if sp['kind'] == 'relearn'}):
             pre = sp['run_id'].rsplit('_re_g', 1)[0]
     if pre is None:
         continue
-    sds = {}
-    for k in ['H', 'N', 'P', 'Q', 'R']:
-        fp = os.path.join(ROOT, f'{pre}_{k}', 'weights.pt')
-        if os.path.exists(fp):
-            sds[k] = torch.load(fp, map_location='cpu', weights_only=False)
-    if len(sds) < 5:
+    fpR = os.path.join(ROOT, f'{pre}_R', 'weights.pt')
+    fpH = os.path.join(ROOT, f'{pre}_H', 'weights.pt')
+    fpN = os.path.join(ROOT, f'{pre}_N', 'weights.pt')
+    if not all(os.path.exists(p) for p in (fpR, fpH, fpN)):
         continue
-    g = {k: sds['H'][k] - sds['N'][k] for k in sds['H']}
-    gX = {k: sds['P'][k] - sds['N'][k] for k in sds['H']}
-    gn = {k: sds['N'][k] - sds['Q'][k] for k in sds['H']}
-    torch.manual_seed(1234 + s + 17)
-    noise = {k: torch.randn_like(v) for k, v in g.items()}
-    refn = tensor_norms(g)
-    for k in noise:
-        noise[k] = noise[k] * (refn[k] / (float(noise[k].norm()) + 1e-12))
-    nm[s] = {'gX': norm_mismatch(gX, g), 'gnull': norm_mismatch(gn, g), 'noise': norm_mismatch(noise, g)}
+    R = torch.load(fpR, map_location='cpu', weights_only=False)
+    H = torch.load(fpH, map_location='cpu', weights_only=False)
+    N = torch.load(fpN, map_location='cpu', weights_only=False)
+    g = {k: H[k] - N[k] for k in H}
+    gn = tensor_norms(g)
+    per = {}
+    for cond in ['g', 'gX', 'gnull', 'noise']:
+        sp = next((x for x in specs if x['kind'] == 'relearn' and x['exp_seed'] == s
+                   and x['condition'] == cond), None)
+        if sp is None:
+            continue
+        wi = os.path.join(ROOT, sp['run_id'], 'weights_init.pt')
+        if not os.path.exists(wi):
+            continue
+        W = torch.load(wi, map_location='cpu', weights_only=False)
+        u = {k: W[k] - R[k] for k in R}
+        un = tensor_norms(u)
+        per[cond] = max(abs(un[k] - gn[k]) / (gn[k] + 1e-12) for k in gn)
+    if per:
+        nm[s] = per
 worst = max((max(v.values()) for v in nm.values()), default=None)
 rec('control_norms_match', worst is not None and worst < 1e-4, {'max_rel_mismatch': worst, 'per_seed': nm})
 
