@@ -1,0 +1,7 @@
+START x_l1_mlp_s101
+DONE x_l1_mlp_s101 144.8s
+START x_l0_attn_s102
+DONE x_l0_attn_s102 94.7s
+START x_top10_s102
+DONE x_top10_s102 97.6s
+shard finished

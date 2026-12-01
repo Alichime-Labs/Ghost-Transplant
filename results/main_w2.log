@@ -1,1 +1,61 @@
 START m_s101_p0_P
+DONE m_s101_p0_P 182.7s
+START m_s101_p0_re_H
+DONE m_s101_p0_re_H 57.7s
+START m_s102_p0_P
+DONE m_s102_p0_P 176.4s
+START m_s101_p0_re_gX
+DONE m_s101_p0_re_gX 117.0s
+START m_s103_p0_P
+DONE m_s103_p0_P 182.1s
+START m_s102_p0_re_H
+DONE m_s102_p0_re_H 46.4s
+START m_s104_p0_P
+DONE m_s104_p0_P 180.6s
+START m_s102_p0_re_gX
+DONE m_s102_p0_re_gX 115.9s
+START m_s105_p0_P
+DONE m_s105_p0_P 173.8s
+START m_s103_p0_re_H
+DONE m_s103_p0_re_H 58.0s
+START m_s103_p0_re_gX
+DONE m_s103_p0_re_gX 115.5s
+START m_s106_p0_P
+DONE m_s106_p0_P 179.8s
+START m_s104_p0_re_H
+DONE m_s104_p0_re_H 77.7s
+START m_s107_p0_P
+DONE m_s107_p0_P 182.7s
+START m_s104_p0_re_gX
+DONE m_s104_p0_re_gX 104.6s
+START m_s108_p0_P
+DONE m_s108_p0_P 176.4s
+START m_s105_p0_re_H
+DONE m_s105_p0_re_H 35.8s
+START m_s109_p0_P
+DONE m_s109_p0_P 176.9s
+START m_s105_p0_re_gX
+DONE m_s105_p0_re_gX 110.5s
+START m_s110_p0_P
+DONE m_s110_p0_P 179.6s
+START m_s106_p0_re_H
+DONE m_s106_p0_re_H 50.8s
+START m_s106_p0_re_gX
+DONE m_s106_p0_re_gX 119.4s
+START m_s107_p0_re_H
+DONE m_s107_p0_re_H 49.6s
+START m_s107_p0_re_gX
+DONE m_s107_p0_re_gX 145.8s
+START m_s108_p0_re_H
+DONE m_s108_p0_re_H 49.7s
+START m_s108_p0_re_gX
+DONE m_s108_p0_re_gX 109.7s
+START m_s109_p0_re_H
+DONE m_s109_p0_re_H 32.6s
+START m_s109_p0_re_gX
+DONE m_s109_p0_re_gX 104.8s
+START m_s110_p0_re_H
+DONE m_s110_p0_re_H 26.6s
+START m_s110_p0_re_gX
+DONE m_s110_p0_re_gX 86.4s
+shard finished

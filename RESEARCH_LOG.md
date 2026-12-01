@@ -255,3 +255,53 @@ once B starts to break (lambda=0.7: g 140, gnull 195, gX 185, noise 230, all wit
 >=14 pp), which is the destruction regime, not evidence of transfer. The main run therefore
 uses the selected lambdas above and the preregistered rules decide H1; the matched-lambda
 numbers above are reported as context, not as a decision.
+
+### Main run: 10 test seeds (101-110), 120 runs, 68.5 min wall on 4 workers
+
+Lambdas from dev selection: g 0.1, noise 0.2, g_X 0.1, g_null 0.35. All 120 runs completed,
+none censored, all B accuracies 100.0% at step 0 (the B guard holds by construction).
+
+| condition | median steps | mean | A@0 | B@0 | A final |
+|---|---|---|---|---|---|
+| R | 268 | 284.0 | 0.0 | 100.0 | 93.0 |
+| R+g | 282 | 282.5 | 0.0 | 100.0 | 91.8 |
+| R+noise | 280 | 284.0 | 0.0 | 100.0 | 91.6 |
+| R+g_X | 310 | 311.0 | 0.0 | 100.0 | 92.1 |
+| R+g_null | 258 | 259.0 | 0.0 | 100.0 | 92.3 |
+| H | 138 | 141.0 | 0.0 | 100.0 | 95.1 |
+| N | 308 | 323.0 | 0.0 | 100.0 | 91.7 |
+
+Decisions (pre-registered):
+
+- **H0 PASSES**: H/N median ratio 0.44 (95% CI 0.35-0.54), 10/10 seeds in the same direction,
+  A-accuracy gap 0.0 pp.
+- **H1 FAILS**: g/noise 1.10 (0.82-1.29); g/g_X 0.93 (0.81-0.99) - better than g_X but far above
+  the frozen 0.80 threshold and its CI does not exclude 1.0 under the two-sided rule; g/R 1.01
+  (0.85-1.10); g/g_null 1.17 (0.85-1.47). The B guard holds (+0.00 pp).
+- **H2 FAILS**: step-0 accuracy on A is exactly 0.0% for g and for every control on every seed
+  (difference 0.0 pp, CI 0-0).
+- **H3 not evaluated**, as pre-registered (it requires H1 to pass).
+
+Interpretation: forgetting is real and history-dependent (H0 is a large, clean effect), but the
+ghost does not carry a transferable skill: it is indistinguishable from noise of the same
+per-tensor norm, and the control built from two models that both learned C (g_null) is the
+fastest condition. The step-0 result rules out the simplest positive mechanism (the transplanted
+weights directly implementing A).
+
+### Audit
+
+All checks pass (`results/audit.json`): input isolation across 80 training seeds and the test
+pool; identical relearning batches; identical step budgets; exact base-weight identity; per-tensor
+norm match of every condition to g within 1.8e-6 relative error; seed independence; censoring
+recorded; H1 unchanged when pairs with censored runs are dropped (there are none). Two audit
+bugs were found and fixed while writing it: the base-weight check wrongly flagged the deliberate
+noise condition, and the norm check initially forgot to divide out lambda (it compared
+||lambda*u|| to ||g||, reporting a spurious 0.9 mismatch).
+
+### Reproducibility check
+
+Fresh `git clone` of commit `de958c6` into `/tmp/gt_clean`, donors symlinked read-only, one
+headline run re-executed (`m_s101_p0_re_g`) on a fresh results directory: **310 steps, identical
+to the original; learning curve identical; `weights_init.pt` and `weights.pt` hashes identical**
+(sha256 prefixes cad5e812f280893e and 951e50d5ea5cdf66). The pipeline is deterministic at this
+scale on this machine.

@@ -125,7 +125,8 @@ for s in sorted({sp['exp_seed'] for sp in specs if sp['kind'] == 'relearn'}):
         if not os.path.exists(wi):
             continue
         W = torch.load(wi, map_location='cpu', weights_only=False)
-        u = {k: W[k] - R[k] for k in R}
+        lam = float(sp['source']['scale'])
+        u = {k: (W[k] - R[k]) / lam for k in R}  # divide out lambda before comparing to g
         un = tensor_norms(u)
         per[cond] = max(abs(un[k] - gn[k]) / (gn[k] + 1e-12) for k in gn)
     if per:
