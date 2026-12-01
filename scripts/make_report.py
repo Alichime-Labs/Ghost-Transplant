@@ -95,5 +95,19 @@ if audit:
         d = json.dumps(v['detail'])[:220].replace('|', '/')
         w(f"| {k} | {'PASS' if v['pass'] else 'FAIL'} | `{d}` |")
     w()
+
+if os.path.exists('results/tables/exploration.md'):
+    w('## Exploratory variants (not pre-registered, no decision weight)')
+    w()
+    txt = open('results/tables/exploration.md').read().split('\n')
+    w('\n'.join(txt[2:]).strip())
+    w()
+if os.path.exists('results/tables/k_variant.md'):
+    w('## Donor-averaged ghosts (K variant, declared before the test)')
+    w()
+    w(open('results/tables/k_variant.md').read().strip())
+    w()
+open(OUT, 'w').write('\n'.join(L) + '\n')
+
 open(OUT, 'w').write('\n'.join(L) + '\n')
 print('wrote', OUT, len(L), 'lines')

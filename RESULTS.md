@@ -105,3 +105,22 @@ Evaluated: False. evaluated only if H1 passes
 | censoring_recorded | PASS | `{"R": [0, 10], "H": [0, 10], "N": [0, 10], "g": [0, 10], "noise": [0, 10], "gX": [0, 10], "gnull": [0, 10]}` |
 | h1_censoring_sensitivity | PASS | `{"noise": {"n_pairs": 10, "dropped_both_censored": 0, "median_ratio": 1.1038538538538538, "bootstrap": {"median_ratio": 1.1038538538538538, "ci_lo": 0.8169014084507042, "ci_hi": 1.2916666666666667, "frac_better": 0.4, "r` |
 
+## Exploratory variants (not pre-registered, no decision weight)
+
+Seeds: [101, 102]. Lambda fixed at the value selected for g on dev seeds (0.1).
+
+| variant | median steps | per-seed | B@0 (mean) | A@0 (mean) | A final (mean) |
+|---|---|---|---|---|---|
+| l0_attn | 238 | [270, 205] | 100.0 | 0.0 | 90.7 |
+| l0_mlp | 265 | [315, 215] | 100.0 | 0.0 | 90.9 |
+| l1_mlp | 268 | [320, 215] | 100.0 | 0.0 | 94.1 |
+| l1_attn | 278 | [330, 225] | 100.0 | 0.0 | 91.0 |
+| top10 | 278 | [305, 250] | 100.0 | 0.0 | 94.4 |
+| top25 | 290 | [295, 285] | 100.0 | 0.0 | 93.5 |
+| orth | 325 | [420, 230] | 100.0 | 0.0 | 91.6 |
+| ref R (same seeds) | 265 | [310, 220] | | | |
+| ref g (same seeds) | 272 | [310, 235] | | | |
+| ref gX (same seeds) | 318 | [320, 315] | | | |
+| ref gnull (same seeds) | 272 | [240, 305] | | | |
+| ref noise (same seeds) | 265 | [240, 290] | | | |
+

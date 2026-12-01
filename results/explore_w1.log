@@ -3,3 +3,7 @@ DONE x_l0_mlp_s101 157.1s
 START x_top25_s101
 DONE x_top25_s101 124.8s
 START x_l1_attn_s102
+DONE x_l1_attn_s102 87.2s
+START x_orth_s102
+DONE x_orth_s102 63.6s
+shard finished

@@ -5,3 +5,5 @@ DONE x_top10_s101 134.3s
 START x_l0_mlp_s102
 DONE x_l0_mlp_s102 83.1s
 START x_top25_s102
+DONE x_top25_s102 78.1s
+shard finished

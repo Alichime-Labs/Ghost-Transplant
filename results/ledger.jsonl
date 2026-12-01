@@ -314,3 +314,7 @@
 {"run_id": "x_orth_s101", "kind": "relearn", "status": "done", "elapsed": 166.57544350624084, "steps_to_target": 420, "censored": false, "n_params": null, "ts": 1796131327.7876506}
 {"run_id": "x_top10_s102", "kind": "relearn", "status": "done", "elapsed": 97.64212393760681, "steps_to_target": 250, "censored": false, "n_params": null, "ts": 1796131333.300218}
 {"run_id": "x_l0_mlp_s102", "kind": "relearn", "status": "done", "elapsed": 83.05065298080444, "steps_to_target": 215, "censored": false, "n_params": null, "ts": 1796131354.0149632}
+{"run_id": "x_l1_attn_s102", "kind": "relearn", "status": "done", "elapsed": 87.15666842460632, "steps_to_target": 225, "censored": false, "n_params": null, "ts": 1796131365.5699494}
+{"run_id": "x_l1_mlp_s102", "kind": "relearn", "status": "done", "elapsed": 71.86991953849792, "steps_to_target": 215, "censored": false, "n_params": null, "ts": 1796131399.6584976}
+{"run_id": "x_orth_s102", "kind": "relearn", "status": "done", "elapsed": 63.587361097335815, "steps_to_target": 230, "censored": false, "n_params": null, "ts": 1796131429.1577497}
+{"run_id": "x_top25_s102", "kind": "relearn", "status": "done", "elapsed": 78.07122802734375, "steps_to_target": 285, "censored": false, "n_params": null, "ts": 1796131432.086726}

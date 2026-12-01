@@ -1,31 +1,30 @@
-# QUEUE — Ghost Transplant
+# Queue
 
-Updated as work completes. Every item is an experiment or a blocking engineering task.
+Status: **main experiment complete; verdict frozen by the pre-registered rules.**
 
-## Now
-- [x] Environment + venv + CPU torch
-- [x] Code: tasks/model/train/transplant + 15 unit tests + identity check
-- [x] Learnability probe of all 7 ops (seed 0)
-- [x] Screen (A,B,C) combos on pilot seed 0 for forgetting + H0 signal (two rounds, fixed split)
-- [x] Pick A=sort, B=add3, C=rev; freeze step counts; write PREREGISTRATION.md
-- [x] 3-seed pilot at lambda=1: destruction regime documented (g 175, noise 140, R 295, B=0%)
-- [ ] Dev lambda sweep (3 dev seeds x 5 lambdas x 4 conditions + baselines)
-- [ ] lambda selection -> results/lambda_selection.json
+## Done
+- [x] Environment, repo, tests (15 passing), smoke run, timing on 4 workers.
+- [x] Data fix: global 5% input holdout; all splits provably disjoint across seeds.
+- [x] Task screening (two rounds), copy-bias trap found, final tasks A=runsum B=add3 C=sort X=add7 D=shift.
+- [x] Pre-registration frozen and committed before any test-seed run (3523959).
+- [x] Pilot (3 seeds, lambda=1) - destruction-regime evidence only.
+- [x] Dev lambda sweep, 3 seeds x 5 lambdas x 4 conditions + R = 78 runs; B-guard selection.
+- [x] Main run: 10 test seeds, 120 runs, 68.5 min wall, no censoring.
+- [x] Analysis, decisions.json, audit.json (all checks pass), clean-checkout bit-identical re-run.
+- [x] RESULTS.md generated from logs; README with results; paper draft.
+- [x] Exploration (2 seeds): layer-restricted, magnitude-pruned, orthogonalised ghosts.
 
-## Main
-- [ ] Main run: 10 test seeds x {donors H,N,P,Q,R + relearn R,g,noise,gX,gnull,H,N}
-- [ ] Analysis: tables + H0/H1/H2 decisions, censoring audit
-- [ ] Audit script: leakage, batches, norms, seeds, censoring, base-weight identity
-- [ ] Clean-checkout re-run of one headline result
+## Running
+- [ ] K variant (ghosts averaged over 3 and 5 donor pairs, seeds 101-103), 81 runs.
 
-## Secondary (declared in prereg)
-- [ ] K=3,5 donor-pair averaging on test seeds 101-103 (g, gX, gnull)
+## After K
+- [ ] Add K table to RESULTS.md, one paragraph to the paper, commit.
+- [ ] Final push attempt (currently 403 for user `porkfrnd`), report exact error.
+- [ ] Final summary: verdicts, strongest evidence, weakest point, next experiment.
 
-## Exploration (only after main is recorded; all labelled exploratory)
-- [ ] per-layer ghosts
-- [ ] attention-only / MLP-only ghosts
-- [ ] top-magnitude-only ghosts
-- [ ] removing the gX/gnull-shared component
-- [ ] B duration sweep (300/900) and model width sweep
-- [ ] more distant recipient (D then B)
-- [ ] H1 sensitivity to lambda on test seeds (report only, not for decisions)
+## Known deviations
+- c4b task set (A=sort, C=rev) abandoned before preregistration: add3 stalled at 1.4% for one
+  recipient seed after a rev phase 1. Final tasks use runsum/sort, where add3 is learned 6/6.
+- Pilot gX/gnull at lambda=1 were run before the norm-matching bug was fixed; they are labelled
+  unmatched in RESEARCH_LOG.md and are not used for any decision.
+- H3 not evaluated (H1 failed, as pre-registered).
