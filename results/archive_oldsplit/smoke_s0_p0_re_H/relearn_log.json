@@ -1,0 +1,108 @@
+{
+ "run_id": "smoke_s0_p0_re_H",
+ "spec": {
+  "run_id": "smoke_s0_p0_re_H",
+  "kind": "relearn",
+  "condition": "H",
+  "source": {
+   "base": "smoke_s0_p0_H",
+   "terms": [],
+   "scale": 1.0,
+   "norm_ref_terms": null,
+   "noise_seed": null
+  },
+  "op": "rev",
+  "data_seed": 2600,
+  "batch_seed": 2700,
+  "eval_split": "dev",
+  "eval_seed": 4242,
+  "eval_n": 64,
+  "eval_every": 5,
+  "max_steps": 20,
+  "target": 0.9,
+  "batch": 16,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 5,
+  "model": {
+   "n_layer": 2,
+   "d": 128,
+   "n_head": 4
+  },
+  "eval_ops": [
+   "rev",
+   "add3",
+   "sort"
+  ],
+  "config": "smoke",
+  "seed": 2700
+ },
+ "curve": [
+  {
+   "step": 5,
+   "exact": 0.0,
+   "token": 0.2633928656578064,
+   "loss": 2.026076316833496,
+   "train_loss": 2.0262885093688965
+  },
+  {
+   "step": 10,
+   "exact": 0.0,
+   "token": 0.3526785671710968,
+   "loss": 1.8672391176223755,
+   "train_loss": 1.8889169692993164
+  },
+  {
+   "step": 15,
+   "exact": 0.0,
+   "token": 0.5,
+   "loss": 1.6150791645050049,
+   "train_loss": 1.686715841293335
+  },
+  {
+   "step": 20,
+   "exact": 0.03125,
+   "token": 0.6450892686843872,
+   "loss": 1.277633547782898,
+   "train_loss": 1.3548098802566528
+  }
+ ],
+ "step0": {
+  "rev": {
+   "exact": 0.0,
+   "token": 0.2678571343421936,
+   "loss": 2.1895954608917236
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.3392857015132904,
+   "loss": 1.9689531326293945
+  },
+  "sort": {
+   "exact": 0.0,
+   "token": 0.2857142984867096,
+   "loss": 2.2053847312927246
+  }
+ },
+ "censored": true,
+ "steps_to_target": 20,
+ "final": {
+  "rev": {
+   "exact": 0.03125,
+   "token": 0.6450892686843872,
+   "loss": 1.277633547782898
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.2633928656578064,
+   "loss": 2.190472364425659
+  },
+  "sort": {
+   "exact": 0.0,
+   "token": 0.3504464328289032,
+   "loss": 1.9547995328903198
+  }
+ },
+ "elapsed": 0.9096543788909912,
+ "max_steps": 20
+}

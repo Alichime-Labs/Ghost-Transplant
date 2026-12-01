@@ -1,0 +1,15 @@
+{"run_id": "p0_s0_p0_H", "kind": "train", "status": "done", "elapsed": 108.10541582107544, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120076.4080052}
+{"run_id": "p0_s0_p0_N", "kind": "train", "status": "done", "elapsed": 108.15295553207397, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120076.5133476}
+{"run_id": "p0_s0_p0_re_R", "kind": "relearn", "status": "error", "elapsed": 0.020898818969726562, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120316.5681875}
+{"run_id": "p0_s0_p0_re_noise", "kind": "relearn", "status": "error", "elapsed": 0.014187097549438477, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120316.5851753}
+{"run_id": "p0_s0_p0_P", "kind": "train", "status": "done", "elapsed": 142.2828230857849, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120458.7235389}
+{"run_id": "p0_s0_p0_Q", "kind": "train", "status": "done", "elapsed": 142.27674913406372, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120459.0974305}
+{"run_id": "p0_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 35.39216876029968, "steps_to_target": 60, "censored": false, "n_params": null, "ts": 1796120494.1172168}
+{"run_id": "p0_s0_p0_re_gX", "kind": "relearn", "status": "error", "elapsed": 0.01847386360168457, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120494.1462054}
+{"run_id": "p0_s0_p0_R", "kind": "train", "status": "done", "elapsed": 182.188006401062, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120498.985875}
+{"run_id": "p0_s9_p0_N", "kind": "train", "status": "done", "elapsed": 186.36650586128235, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120502.9521277}
+{"run_id": "p0_s9_p0_re_R", "kind": "relearn", "status": "error", "elapsed": 0.022107839584350586, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s9_p0_R/weights.pt'", "ts": 1796120502.9770057}
+{"run_id": "p0_s9_p0_re_noise", "kind": "relearn", "status": "error", "elapsed": 0.01948380470275879, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s9_p0_R/weights.pt'", "ts": 1796120502.999043}
+{"run_id": "p0_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 94.13417148590088, "steps_to_target": 235, "censored": false, "n_params": null, "ts": 1796120553.2323809}
+{"run_id": "p0_s0_p0_re_g", "kind": "relearn", "status": "done", "elapsed": 72.27028703689575, "steps_to_target": 165, "censored": false, "n_params": null, "ts": 1796120571.2566714}
+{"run_id": "p0_s0_p0_re_gnull", "kind": "relearn", "status": "done", "elapsed": 64.15711331367493, "steps_to_target": 150, "censored": false, "n_params": null, "ts": 1796120617.3900115}

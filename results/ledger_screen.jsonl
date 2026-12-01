@@ -13,3 +13,4 @@
 {"run_id": "c4_s0_p0_H", "kind": "train", "status": "done", "elapsed": 109.03809452056885, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119901.2305112}
 {"run_id": "c4_s0_p0_N", "kind": "train", "status": "done", "elapsed": 110.99444222450256, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119918.5355136}
 {"run_id": "c4_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 22.051941633224487, "steps_to_target": 140, "censored": false, "n_params": null, "ts": 1796119923.2827673}
+{"run_id": "c4_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 27.515504121780396, "steps_to_target": 310, "censored": false, "n_params": null, "ts": 1796119946.0512571}

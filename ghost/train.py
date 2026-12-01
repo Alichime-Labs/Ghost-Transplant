@@ -207,8 +207,9 @@ def execute_relearn(spec, root):
     split = spec.get('eval_split', 'test')
     eval_n = spec.get('eval_n', 512)
     eval_ops = spec.get('eval_ops', [op])
+    eval_n_final = spec.get('eval_n_final', 512)
     if state is None:
-        log['step0'] = {k: evaluate(model, k, ev_seed, split, eval_n) for k in eval_ops}
+        log['step0'] = {k: evaluate(model, k, ev_seed, split, eval_n_final) for k in eval_ops}
     max_steps = spec['max_steps']
     eval_every = spec.get('eval_every', 10)
     target = spec.get('target', 0.9)
@@ -255,7 +256,7 @@ def execute_relearn(spec, root):
     steps = [r['step'] for r in log['curve'] if r['exact'] >= target]
     log['censored'] = not bool(steps)
     log['steps_to_target'] = int(steps[0]) if steps else int(max_steps)
-    log['final'] = {k: evaluate(model, k, ev_seed, split, eval_n) for k in eval_ops}
+    log['final'] = {k: evaluate(model, k, ev_seed, split, eval_n_final) for k in eval_ops}
     log['elapsed'] = time.time() - t0
     log['max_steps'] = max_steps
     torch.save({k: v.clone() for k, v in model.state_dict().items()},

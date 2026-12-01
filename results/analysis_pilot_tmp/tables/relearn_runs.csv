@@ -1,0 +1,3 @@
+seed,condition,steps,censored,max_steps,A_step0,A_final,B_step0,B_final
+0,H,70,False,500,0.390625,96.2890625,84.765625,0.9765625
+0,N,95,False,500,0.9765625,99.8046875,100.0,0.9765625

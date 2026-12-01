@@ -1,0 +1,32 @@
+[
+ {
+  "condition": "H",
+  "median_steps": 70.0,
+  "mean_steps": 70.0,
+  "reached": 1,
+  "n": 1,
+  "censored": 0,
+  "A_step0": 0.390625,
+  "B_step0": 84.765625,
+  "A_final": 96.2890625,
+  "B_final": 0.9765625,
+  "steps_list": [
+   70.0
+  ]
+ },
+ {
+  "condition": "N",
+  "median_steps": 95.0,
+  "mean_steps": 95.0,
+  "reached": 1,
+  "n": 1,
+  "censored": 0,
+  "A_step0": 0.9765625,
+  "B_step0": 100.0,
+  "A_final": 99.8046875,
+  "B_final": 0.9765625,
+  "steps_list": [
+   95.0
+  ]
+ }
+]

@@ -1,0 +1,108 @@
+{
+ "run_id": "c3_s0_p0_re_N",
+ "spec": {
+  "run_id": "c3_s0_p0_re_N",
+  "kind": "relearn",
+  "condition": "N",
+  "source": {
+   "base": "c3_s0_p0_N",
+   "terms": [],
+   "scale": 1.0,
+   "norm_ref_terms": null,
+   "noise_seed": null
+  },
+  "op": "rev",
+  "data_seed": 2600,
+  "batch_seed": 2700,
+  "eval_split": "dev",
+  "eval_seed": 4242,
+  "eval_n": 256,
+  "eval_every": 10,
+  "max_steps": 400,
+  "target": 0.9,
+  "batch": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 40,
+  "model": {
+   "n_layer": 2,
+   "d": 128,
+   "n_head": 4
+  },
+  "eval_ops": [
+   "rev",
+   "sort",
+   "add3"
+  ],
+  "config": "c3",
+  "seed": 2700
+ },
+ "curve": [
+  {
+   "step": 10,
+   "exact": 0.0,
+   "token": 0.36328125,
+   "loss": 6.2989983558654785,
+   "train_loss": 6.496081352233887
+  },
+  {
+   "step": 20,
+   "exact": 0.0,
+   "token": 0.4408482015132904,
+   "loss": 2.749720335006714,
+   "train_loss": 2.7655742168426514
+  },
+  {
+   "step": 30,
+   "exact": 0.0234375,
+   "token": 0.6629464030265808,
+   "loss": 0.9646447896957397,
+   "train_loss": 0.998532772064209
+  },
+  {
+   "step": 40,
+   "exact": 0.9765625,
+   "token": 0.9966517686843872,
+   "loss": 0.04831715673208237,
+   "train_loss": 0.06909488141536713
+  }
+ ],
+ "step0": {
+  "rev": {
+   "exact": 0.0,
+   "token": 0.3515625,
+   "loss": 9.074869155883789
+  },
+  "sort": {
+   "exact": 0.9765625,
+   "token": 0.9966517686843872,
+   "loss": 0.011991897597908974
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.2220982164144516,
+   "loss": 12.675028800964355
+  }
+ },
+ "censored": false,
+ "steps_to_target": 40,
+ "final": {
+  "rev": {
+   "exact": 0.9765625,
+   "token": 0.9966517686843872,
+   "loss": 0.04831715673208237
+  },
+  "sort": {
+   "exact": 0.0,
+   "token": 0.3577008843421936,
+   "loss": 5.206528663635254
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.2444196492433548,
+   "loss": 6.933224678039551
+  }
+ },
+ "elapsed": 6.684589147567749,
+ "max_steps": 400
+}

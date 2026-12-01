@@ -1,0 +1,28 @@
+{"run_id": "p0_s0_p0_P", "kind": "train", "status": "done", "elapsed": 175.92408442497253, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120936.6613994}
+{"run_id": "p0_s0_p0_re_H", "kind": "relearn", "status": "error", "elapsed": 0.019205093383789062, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_H/weights.pt'", "ts": 1796120936.6838}
+{"run_id": "p0_s0_p0_re_gX", "kind": "relearn", "status": "error", "elapsed": 0.017129182815551758, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120936.70341}
+{"run_id": "p0_s0_p0_N", "kind": "train", "status": "done", "elapsed": 179.00458455085754, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120939.8664656}
+{"run_id": "p0_s0_p0_re_R", "kind": "relearn", "status": "error", "elapsed": 0.02707529067993164, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120939.8969202}
+{"run_id": "p0_s0_p0_re_noise", "kind": "relearn", "status": "error", "elapsed": 0.016347169876098633, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120939.916273}
+{"run_id": "p0_s0_p0_Q", "kind": "train", "status": "done", "elapsed": 180.56566333770752, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120941.6874516}
+{"run_id": "p0_s0_p0_H", "kind": "train", "status": "done", "elapsed": 181.17844128608704, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796120941.9775596}
+{"run_id": "p0_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 44.95844316482544, "steps_to_target": 95, "censored": false, "n_params": null, "ts": 1796120986.6463697}
+{"run_id": "p0_s0_p0_re_gnull", "kind": "relearn", "status": "error", "elapsed": 0.017764806747436523, "error": "[Errno 2] No such file or directory: 'results/runs/p0_s0_p0_R/weights.pt'", "ts": 1796120986.6681187}
+{"run_id": "p0_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 36.344828605651855, "steps_to_target": 70, "censored": false, "n_params": null, "ts": 1796121123.2453332}
+{"run_id": "p0_s9_p0_N", "kind": "train", "status": "done", "elapsed": 80.88269662857056, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121167.8439295}
+{"run_id": "p0_s0_p0_R", "kind": "train", "status": "done", "elapsed": 82.89505171775818, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121169.9576163}
+{"run_id": "p0_s0_p0_re_g", "kind": "relearn", "status": "done", "elapsed": 27.17906141281128, "steps_to_target": 50, "censored": false, "n_params": null, "ts": 1796121197.1401582}
+{"run_id": "p0_s9_p0_P", "kind": "train", "status": "done", "elapsed": 81.86922335624695, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121205.1152604}
+{"run_id": "p0_s9_p0_Q", "kind": "train", "status": "done", "elapsed": 130.14112734794617, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121217.132116}
+{"run_id": "c4b_s0_p0_N", "kind": "train", "status": "done", "elapsed": 96.82535767555237, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121341.5544538}
+{"run_id": "c4b_s0_p0_H", "kind": "train", "status": "done", "elapsed": 97.0203320980072, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121341.7295358}
+{"run_id": "c4b_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 69.28245663642883, "steps_to_target": 170, "censored": false, "n_params": null, "ts": 1796121414.1744924}
+{"run_id": "c4b_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 91.22920179367065, "steps_to_target": 245, "censored": false, "n_params": null, "ts": 1796121435.9155352}
+{"run_id": "c5_s0_p0_N", "kind": "train", "status": "done", "elapsed": 136.2190601825714, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121477.773744}
+{"run_id": "c5_s0_p0_H", "kind": "train", "status": "done", "elapsed": 136.23251390457153, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121477.9623644}
+{"run_id": "c5_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 55.5285484790802, "steps_to_target": 125, "censored": false, "n_params": null, "ts": 1796121534.7121131}
+{"run_id": "c5_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 64.39961791038513, "steps_to_target": 160, "censored": false, "n_params": null, "ts": 1796121545.3177462}
+{"run_id": "c6_s0_p0_H", "kind": "train", "status": "done", "elapsed": 143.88230276107788, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121621.844917}
+{"run_id": "c6_s0_p0_N", "kind": "train", "status": "done", "elapsed": 146.16346216201782, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796121623.9374182}
+{"run_id": "c6_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 19.66963505744934, "steps_to_target": 65, "censored": false, "n_params": null, "ts": 1796121644.389587}
+{"run_id": "c6_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 24.28281331062317, "steps_to_target": 95, "censored": false, "n_params": null, "ts": 1796121649.6041052}

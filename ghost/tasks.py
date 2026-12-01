@@ -24,7 +24,15 @@ assert TOTAL_LEN == 1 + L + 1 + L + 1
 assert LOSS_END == TOTAL_LEN - 1
 
 _N_TOTAL = 10 ** L
-_SPLIT_RANGES = {'train': (0, 60000), 'dev': (60000, 62000), 'test': (62000, 64000)}
+# Global input partition: 5% of the 10^6 digit strings (exactly 50,000, because
+# 2654435761 = 61 mod 100 and gcd(61,100)=1) are never used for training by any data seed.
+# Training pools are per-seed permutations of the remaining 95%; dev/test are drawn from the
+# held-out block with a separate ordering seed. This guarantees that no evaluation input was
+# ever trained on, across every (train seed, eval seed) pair, not just within one seed.
+_HOLDOUT = ((torch.arange(_N_TOTAL, dtype=torch.int64) * 2654435761) % 100) < 5
+_HOLDOUT_IDX = torch.nonzero(_HOLDOUT).flatten()
+_POOL_SIZE = {'train': 60000, 'dev': 2000, 'test': 2000}
+assert _HOLDOUT.sum().item() == 50000
 
 
 def apply_op(name, x):
@@ -53,11 +61,31 @@ def _perm(data_seed):
     return torch.randperm(_N_TOTAL, generator=g)
 
 
+@functools.lru_cache(maxsize=8)
+def _train_pool(data_seed):
+    """Per-seed ordering of the 95% of inputs that are not globally held out."""
+    p = _perm(data_seed)
+    return p[~_HOLDOUT[p]][:_POOL_SIZE['train']]
+
+
+@functools.lru_cache(maxsize=8)
+def _eval_splits(eval_seed):
+    """(dev, test) pools from the global holdout, ordered by eval_seed."""
+    g = torch.Generator().manual_seed(int(eval_seed))
+    order = torch.randperm(_HOLDOUT_IDX.numel(), generator=g)
+    h = _HOLDOUT_IDX[order]
+    return h[:_POOL_SIZE['dev']], h[_POOL_SIZE['dev']:_POOL_SIZE['dev'] + _POOL_SIZE['test']]
+
+
 def split_indices(data_seed, split, n):
-    lo, hi = _SPLIT_RANGES[split]
-    if n > hi - lo:
-        raise ValueError(f'requested {n} {split} examples, pool only {hi - lo}')
-    return _perm(data_seed)[lo:lo + n]
+    if split not in _POOL_SIZE:
+        raise ValueError(split)
+    if n > _POOL_SIZE[split]:
+        raise ValueError(f'requested {n} {split} examples, pool only {_POOL_SIZE[split]}')
+    if split == 'train':
+        return _train_pool(data_seed)[:n]
+    dev, test = _eval_splits(data_seed)
+    return (dev if split == 'dev' else test)[:n]
 
 
 def digits_from_index(idx):
@@ -96,8 +124,8 @@ class BatchStream:
     """Deterministic infinite batch stream: same seed -> same batches in the same order."""
 
     def __init__(self, op, data_seed, split, batch_size, seed, n_pool=None):
-        lo, hi = _SPLIT_RANGES[split]
-        n_avail = hi - lo if n_pool is None else min(n_pool, hi - lo)
+        cap = _POOL_SIZE[split]
+        n_avail = cap if n_pool is None else min(n_pool, cap)
         self.op = op
         self.batch_size = batch_size
         self.idx = split_indices(data_seed, split, n_avail)[:n_avail]

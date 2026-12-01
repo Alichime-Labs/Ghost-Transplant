@@ -65,3 +65,118 @@ Screened 4 (A,B,C) combos on pilot seed 0, H and N only, relearn H/N for H0 sign
 
 Manifests `manifests/screen_*.jsonl`; logs `results/screen_w{0,1}.log`; ledger
 `results/ledger_screen.jsonl`. Results appended below when complete.
+
+### Screening results (pilot seed 0; H and N relearn A on the dev split)
+
+| combo | A | B | C | A after H(B) | A after N(B) | gap pp | B acc H / N | H steps | N steps | H/N |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c1 | rev | add3 | sort | 0.0 | 0.0 | +0.0 | 100.0 / 100.0 | 120 | 110 | 1.09 |
+| c2 | rev | swap | sort | 0.8 | 0.8 | +0.0 | 100.0 / 100.0 | 60 | 240 | 0.25 |
+| c3 | rev | sort | add3 | 0.4 | 0.4 | +0.0 | 97.7 / 98.4 | 50 | 40 | 1.25 |
+| c4 | sort | add3 | rev | 0.0 | 0.0 | +0.0 | 100.0 / 100.0 | 140 | 310 | 0.45 |
+
+Every combo forgets A completely (H and N within 0.8 pp of each other, both at chance).
+H0 (H relearns A faster than N) appears with B=swap (c2, 4x fewer steps) and with A=sort
+(c4, 2.2x). c1 and c3 are negative. Chosen: **A=rev, B=swap, C=sort, X=runsum, D=add7**
+(c2). This is a pilot-seed result only; the 3-seed pilot below checks it does not hinge on
+seed 0. Raw: `results/tables/screen.csv`, `results/screen_w{0,1}.log`.
+
+### Timing correction (important for the whole sweep)
+
+After the screening I benchmarked worker/thread layouts (`scripts/bench_workers.py`,
+100 steps per process, all processes started together):
+
+| layout | wall s | aggregate steps/s |
+|---|---|---|
+| 1 proc x 1 thread | 9.3 | 10.7 |
+| 2 procs x 1 thread | 12.0 | 16.6 |
+| 3 procs x 1 thread | 15.5 | 19.4 |
+| 4 procs x 1 thread | 20.1 | 19.9 |
+| 5 procs x 1 thread | 24.1 | 20.7 |
+
+Multi-threaded workers oversubscribe the 2 physical cores and lose throughput. Final layout:
+4 worker processes, 1 torch thread each, `OMP_NUM_THREADS=1` (`scripts/launch.sh`). Aggregate
+~20 steps/s, i.e. a 1200-step donor takes ~60 s and a 500-step relearning run with evaluations
+~30-40 s.
+
+### Remote push blocked (first attempt)
+
+`git push origin main` -> `remote: Permission to Alichime-Labs/Ghost-Transplant.git denied to
+porkfrnd.` / `fatal: unable to access ... The requested URL returned error: 403`. Read access
+is public and the clone works; the configured credential has no write access. Per the mission
+I did not look for other credentials. Work continues with local commits; the push is retried
+at each milestone.
+
+### Data-leakage correction (before any dev/test run)
+
+Audit of the split code found a real defect: dev/test examples were drawn as slices of the
+same per-data-seed permutation as the training pool, so a given evaluation *input string*
+could appear in the training pool of a different data seed. Expected overlap: 60k/1M = ~6%
+of every evaluation set. That is exactly the kind of test contamination the audit looks for,
+and it could inflate step-0 accuracy for the ghost through transplanted memorisation of the
+donor's A examples.
+
+Fix: a **global** 5% holdout over all 10^6 digit strings (exactly 50,000 strings, selected by
+`(i * 2654435761) % 100 < 5`, which is a permutation of residues modulo 100). Every training
+pool is a per-seed permutation of the remaining 95%; dev/test pools are drawn only from the
+global holdout with an independent ordering seed. Unit test `test_splits_disjoint` now checks
+train-vs-dev/test disjointness **across** seeds, not just within one seed.
+
+Consequence: every model trained before this fix (screening and a pilot that was in flight)
+used training pools containing held-out strings, so their weights are invalid under the final
+protocol. The checkpoints were deleted and their JSON logs archived to
+`results/archive_oldsplit/` (732 KB); `results/tables/screen_oldsplit.csv` keeps the screening
+summary. The task choice (A=rev, B=swap, C=sort) was made under the old split; it is re-checked
+by the 3-seed pilot under the fixed split before the preregistration is committed. The 6%
+contamination applied equally to H and N relearning curves, so the qualitative ordering
+(c2 vs c1/c3) is not expected to flip, but this is stated rather than assumed.
+
+
+### Pilot under the fixed split: c2 (A=rev, B=swap, C=sort) is confounded
+
+Pilot seed 0, 600/600 steps, fixed global holdout. Donor accuracies after training (512
+held-out examples):
+
+| model | phase 1 | final A | final B | final C |
+|---|---|---|---|---|
+| H (rev then swap) | 100.0 | 0.4 | **84.8** | 0.0 |
+| N (sort then swap) | 98.6 | 1.0 | **100.0** | 0.0 |
+| P (runsum then swap) | 100.0 | 1.0 | 100.0 | 0.0 |
+| Q (sort then swap, different seeds) | 90.6 | 1.0 | 100.0 | 0.0 |
+
+A is completely forgotten by H (0.4%, same as N's 1.0%), but **H does not learn B as well as
+N** (84.8% vs 100%). Relearning A: H 70 steps, N 95 steps (ratio 0.74, only just inside the
+20% band). The B competence asymmetry makes the H0 comparison uninterpretable: H is in a
+less B-specialised state, so its faster relearning could be under-forgetting rather than a
+latent trace. c2 is rejected under the fixed split (the old-split 4x ratio did not survive
+either, which is itself a lesson about the 6% eval contamination). The pilot was stopped
+after seed 0 and a second screening was launched with three variants chosen to keep B
+equally well learned:
+
+| tag | A | B | C | B steps | rationale |
+|---|---|---|---|---|---|
+| c4b | sort | add3 | rev | 600 | old-split H0=0.45 with B=100% for both |
+| c5 | sort | swap | rev | 600 | keeps B=swap, changes A/C |
+| c6 | rev | swap | sort | 900 | more B steps to let H master swap |
+
+Screened on pilot seed 0, H and N only, same relearning protocol.
+
+### Second screening (fixed split, pilot seed 0): c4b chosen
+
+| tag | A | B | C | A@H after B | A@N after B | B acc H / N | H steps | N steps | H/N |
+|---|---|---|---|---|---|---|---|---|---|
+| c4b | sort | add3 | rev | 0.0 | 0.0 | 100.0 / 100.0 | 170 | 245 | 0.69 |
+| c5 | sort | swap | rev | 0.0 | 0.0 | 100.0 / 88.1 | 125 | 160 | 0.78 |
+| c6 | rev | swap | sort | 1.0 | 1.0 | 100.0 / 100.0 | 65 | 95 | 0.68 |
+
+c5 shows the swap problem from the other side (now N is degraded: 88.1%), which confirms
+that B=swap creates a phase-1-dependent B competence asymmetry. c6 fixes it only by training
+B for 900 steps, at the cost of very fast relearning (65 vs 95 steps, i.e. 13 evaluations to
+threshold, poor resolution). **c4b wins**: B=add3 is learned perfectly by every phase-1
+history, A=sort is forgotten to 0.0%, and the relearning scale (170 vs 245 steps) gives 5-step
+resolution with room before the 500-step censor. Chosen final tasks:
+
+**A = sort, B = add3, C = rev, D = add7, X = runsum.**
+
+A 3-seed pilot (seeds 0, 9, 10; seed 0's H/N reused from the screen) now checks H0 and previews
+the transplant at lambda=1 before the preregistration commit.

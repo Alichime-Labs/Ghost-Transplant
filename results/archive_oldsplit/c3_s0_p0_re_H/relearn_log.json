@@ -1,0 +1,115 @@
+{
+ "run_id": "c3_s0_p0_re_H",
+ "spec": {
+  "run_id": "c3_s0_p0_re_H",
+  "kind": "relearn",
+  "condition": "H",
+  "source": {
+   "base": "c3_s0_p0_H",
+   "terms": [],
+   "scale": 1.0,
+   "norm_ref_terms": null,
+   "noise_seed": null
+  },
+  "op": "rev",
+  "data_seed": 2600,
+  "batch_seed": 2700,
+  "eval_split": "dev",
+  "eval_seed": 4242,
+  "eval_n": 256,
+  "eval_every": 10,
+  "max_steps": 400,
+  "target": 0.9,
+  "batch": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 40,
+  "model": {
+   "n_layer": 2,
+   "d": 128,
+   "n_head": 4
+  },
+  "eval_ops": [
+   "rev",
+   "sort",
+   "add3"
+  ],
+  "config": "c3",
+  "seed": 2700
+ },
+ "curve": [
+  {
+   "step": 10,
+   "exact": 0.0,
+   "token": 0.3666294515132904,
+   "loss": 6.894463539123535,
+   "train_loss": 7.154681205749512
+  },
+  {
+   "step": 20,
+   "exact": 0.0,
+   "token": 0.4441964328289032,
+   "loss": 2.5754387378692627,
+   "train_loss": 2.908674955368042
+  },
+  {
+   "step": 30,
+   "exact": 0.00390625,
+   "token": 0.5876116156578064,
+   "loss": 1.2071698904037476,
+   "train_loss": 1.3128169775009155
+  },
+  {
+   "step": 40,
+   "exact": 0.359375,
+   "token": 0.8833705186843872,
+   "loss": 0.3443976044654846,
+   "train_loss": 0.4471411108970642
+  },
+  {
+   "step": 50,
+   "exact": 1.0,
+   "token": 1.0,
+   "loss": 0.00252758851274848,
+   "train_loss": 0.002414942951872945
+  }
+ ],
+ "step0": {
+  "rev": {
+   "exact": 0.0,
+   "token": 0.3515625,
+   "loss": 9.407522201538086
+  },
+  "sort": {
+   "exact": 0.96875,
+   "token": 0.9955357313156128,
+   "loss": 0.011904428713023663
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.2137276828289032,
+   "loss": 12.981546401977539
+  }
+ },
+ "censored": false,
+ "steps_to_target": 50,
+ "final": {
+  "rev": {
+   "exact": 1.0,
+   "token": 1.0,
+   "loss": 0.00252758851274848
+  },
+  "sort": {
+   "exact": 0.0,
+   "token": 0.3599330484867096,
+   "loss": 6.894262790679932
+  },
+  "add3": {
+   "exact": 0.0,
+   "token": 0.2427455335855484,
+   "loss": 9.230151176452637
+  }
+ },
+ "elapsed": 8.370425701141357,
+ "max_steps": 400
+}

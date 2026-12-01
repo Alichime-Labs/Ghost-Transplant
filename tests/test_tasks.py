@@ -26,13 +26,22 @@ def test_shapes_and_mask():
 
 
 def test_splits_disjoint():
-    for a, b in [('train', 'dev'), ('train', 'test'), ('dev', 'test')]:
-        ia = set(tasks.split_indices(7, a, 2000).tolist())
-        ib = set(tasks.split_indices(7, b, 2000).tolist())
-        assert not (ia & ib), f'{a}/{b} overlap'
+    ia = set(tasks.split_indices(7, 'train', 2000).tolist())
+    ib = set(tasks.split_indices(7, 'dev', 2000).tolist())
+    ic = set(tasks.split_indices(7, 'test', 2000).tolist())
+    assert not (ia & ib) and not (ia & ic) and not (ib & ic)
+    # cross-seed: no evaluation input may ever appear in any training pool
+    train_pools = set()
+    for s in [7, 8, 4242, 4343, 1101, 1201, 2701]:
+        train_pools |= set(tasks.split_indices(s, 'train', 2000).tolist())
+    for ev in [4242, 4343, 7, 101]:
+        assert not (train_pools & set(tasks.split_indices(ev, 'dev', 2000).tolist()))
+        assert not (train_pools & set(tasks.split_indices(ev, 'test', 2000).tolist()))
     a = tasks.split_indices(7, 'train', 2000).tolist()
     b = tasks.split_indices(8, 'train', 2000).tolist()
-    assert a != b  # different data seeds give different (not disjoint) pools
+    assert a != b  # different seeds order the training pool differently
+    # and the global holdout is exactly 5% of all inputs
+    assert int(tasks._HOLDOUT.sum()) == 50000
 
 
 def test_stream_deterministic():

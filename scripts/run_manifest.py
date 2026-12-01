@@ -19,34 +19,71 @@ mine = specs[args.shard::args.nshards]
 t_start = time.time()
 os.makedirs(os.path.dirname(args.ledger) or '.', exist_ok=True)
 
+
 def log_event(ev):
     ev['ts'] = time.time()
     with open(args.ledger, 'a') as f:
         f.write(json.dumps(ev) + '\n')
 
-for spec in mine:
+
+def deps_ready(spec):
+    """A relearning run needs the weights of every model it composes or references."""
+    if spec.get('kind') != 'relearn':
+        return True
+    src = spec['source']
+    need = [src['base']]
+    need += [t[0] for t in src['terms']]
+    need += [t[0] for t in (src.get('norm_ref_terms') or [])]
+    return all(os.path.exists(os.path.join(T.run_dir_for(args.root, r), 'weights.pt'))
+               for r in set(need))
+
+
+pending = list(mine)
+stalled = 0
+while pending:
     if time.time() - t_start > args.max_seconds:
         print('time budget reached', flush=True)
         break
-    rd = T.run_dir_for(args.root, spec['run_id'])
-    st = T.status_of(rd).get('status')
-    if st == 'done':
-        continue
-    t0 = time.time()
-    try:
-        os.makedirs(rd, exist_ok=True)
-        print(f"START {spec['run_id']}", flush=True)
-        T.execute(spec, args.root)
-        dt = time.time() - t0
-        stj = T.status_of(rd)
-        log_event({'run_id': spec['run_id'], 'kind': spec['kind'], 'status': 'done', 'elapsed': dt,
-                   'steps_to_target': stj.get('steps_to_target'), 'censored': stj.get('censored'),
-                   'n_params': None})
-        print(f"DONE {spec['run_id']} {dt:.1f}s", flush=True)
-    except Exception as e:
-        dt = time.time() - t0
-        tb = traceback.format_exc()
-        T.write_json(os.path.join(rd, 'status.json'), {'status': 'error', 'error': str(e), 'traceback': tb})
-        log_event({'run_id': spec['run_id'], 'kind': spec['kind'], 'status': 'error', 'elapsed': dt, 'error': str(e)})
-        print(f"ERROR {spec['run_id']}: {e}\n{tb}", flush=True)
+    progressed = False
+    later = []
+    for i, spec in enumerate(pending):
+        if time.time() - t_start > args.max_seconds:
+            later.extend(pending[i:])
+            break
+        rd = T.run_dir_for(args.root, spec['run_id'])
+        if T.status_of(rd).get('status') == 'done':
+            progressed = True
+            continue
+        if not deps_ready(spec):
+            later.append(spec)
+            continue
+        t0 = time.time()
+        try:
+            os.makedirs(rd, exist_ok=True)
+            print(f"START {spec['run_id']}", flush=True)
+            T.execute(spec, args.root)
+            dt = time.time() - t0
+            stj = T.status_of(rd)
+            log_event({'run_id': spec['run_id'], 'kind': spec['kind'], 'status': 'done',
+                       'elapsed': dt, 'steps_to_target': stj.get('steps_to_target'),
+                       'censored': stj.get('censored'), 'n_params': None})
+            print(f"DONE {spec['run_id']} {dt:.1f}s", flush=True)
+            progressed = True
+        except Exception as e:
+            dt = time.time() - t0
+            tb = traceback.format_exc()
+            T.write_json(os.path.join(rd, 'status.json'),
+                         {'status': 'error', 'error': str(e), 'traceback': tb})
+            log_event({'run_id': spec['run_id'], 'kind': spec['kind'], 'status': 'error',
+                       'elapsed': dt, 'error': str(e)})
+            print(f"ERROR {spec['run_id']}: {e}\n{tb}", flush=True)
+    pending = later
+    if pending:
+        stalled = 0 if progressed else stalled + 1
+        if stalled > 24:
+            for sp in pending:
+                log_event({'run_id': sp['run_id'], 'kind': sp['kind'], 'status': 'blocked'})
+                print(f"BLOCKED {sp['run_id']}: dependencies never ready", flush=True)
+            break
+        time.sleep(5)
 print('shard finished', flush=True)
