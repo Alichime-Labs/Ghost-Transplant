@@ -1,0 +1,13 @@
+START c7_s0_p0_re_R
+DONE c7_s0_p0_re_R 36.2s
+START c7_s0_p0_re_noise
+DONE c7_s0_p0_re_noise 129.2s
+START c7_s9_p0_re_R
+DONE c7_s9_p0_re_R 102.6s
+START c7_s9_p0_re_noise
+DONE c7_s9_p0_re_noise 59.7s
+START c7_s10_p0_re_R
+DONE c7_s10_p0_re_R 116.8s
+START c7_s10_p0_re_noise
+DONE c7_s10_p0_re_noise 31.5s
+shard finished

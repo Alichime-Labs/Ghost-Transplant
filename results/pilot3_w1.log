@@ -1,1 +1,15 @@
 START c4b_s9_p0_N
+DONE c4b_s9_p0_N 180.3s
+START c4b_s10_p0_N
+DONE c4b_s10_p0_N 181.0s
+START c4b_s0_p0_re_R
+DONE c4b_s0_p0_re_R 113.9s
+START c4b_s0_p0_re_noise
+DONE c4b_s0_p0_re_noise 62.4s
+START c4b_s9_p0_re_R
+DONE c4b_s9_p0_re_R 110.5s
+START c4b_s9_p0_re_noise
+DONE c4b_s9_p0_re_noise 53.9s
+BLOCKED c4b_s10_p0_re_R: dependencies never ready
+BLOCKED c4b_s10_p0_re_noise: dependencies never ready
+shard finished

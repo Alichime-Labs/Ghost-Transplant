@@ -180,3 +180,30 @@ resolution with room before the 500-step censor. Chosen final tasks:
 
 A 3-seed pilot (seeds 0, 9, 10; seed 0's H/N reused from the screen) now checks H0 and previews
 the transplant at lambda=1 before the preregistration commit.
+
+### Final task set and 3-seed pilot (A=runsum, B=add3, C=sort, X=add7, D=shift)
+
+The c4b combination (A=sort, C=rev) was dropped before the preregistration commit: a recipient
+seed whose phase 1 was rev reached **1.4%** exact accuracy on add3 after 600 steps (training
+loss stuck at 0.33), i.e. the copy-bias trap of a fixed positional permutation. Repeating the
+phase with more steps is not guaranteed to escape it. Substituting runsum as the phase-1 task
+removes the trap: add3 after runsum or sort is learned to 100.0% in every donor checked (6/6).
+
+Pilot (3 seeds 0, 9, 10; lambda=1; test split; 500-step cap):
+
+| condition | median steps | mean | B acc at step 0 | A acc at step 0 |
+|---|---|---|---|---|
+| H (runsum then add3) | 165 | 148.3 | 100.0 | 0.0 |
+| N (sort then add3) | 295 | 288.3 | 100.0 | 0.0 |
+| R (sort then add3, own seeds) | 285 | 341.7 | 100.0 | 0.0 |
+| R + g | 130 | 146.7 | 51.3 | 0.0 |
+| R + noise | 180 | 231.7 | 3.9 | 0.0 |
+| R + g_X | 210 | 221.7 | 81.1 | 0.0 |
+| R + g_null | 210 | 203.3 | 65.5 | 0.0 |
+
+H0 on the pilot: median ratio 0.56 (95% CI 0.34-0.65), A-forgetting gap 0.0 pp -> the
+precondition holds. At lambda=1 the ghost transplant is faster than R (ratio 0.46), g_X (0.67)
+and g_null (0.60), but only 0.71 of the noise control with a CI that includes 1, and it destroys
+B (51.3% vs 100%), which fails H1's B guard. The transplant is therefore not yet evidence of a
+transferred skill: lambda=1 is the destruction regime. The dev sweep (lambda 0.05-0.7) is the
+first test of the B-preserving regime.

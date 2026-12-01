@@ -1,1 +1,17 @@
 START c4b_s0_p0_P
+DONE c4b_s0_p0_P 190.3s
+START c4b_s0_p0_re_gX
+DONE c4b_s0_p0_re_gX 89.1s
+START c4b_s9_p0_P
+DONE c4b_s9_p0_P 180.0s
+START c4b_s9_p0_re_H
+DONE c4b_s9_p0_re_H 68.7s
+START c4b_s10_p0_P
+DONE c4b_s10_p0_P 174.6s
+START c4b_s9_p0_re_gX
+DONE c4b_s9_p0_re_gX 77.2s
+START c4b_s10_p0_re_H
+DONE c4b_s10_p0_re_H 56.6s
+START c4b_s10_p0_re_gX
+DONE c4b_s10_p0_re_gX 77.2s
+shard finished

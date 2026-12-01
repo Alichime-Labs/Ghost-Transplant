@@ -187,7 +187,7 @@ plt.savefig(f'{args.out}/plots/relearning_curves.png', dpi=150); plt.close()
 plt.figure(figsize=(7, 4))
 data = [np.array([steps(c, s) for s in seeds if (s, c) in logs], float) for c in conds if any((s, c) in logs for s in seeds)]
 labels = [c for c in conds if any((s, c) in logs for s in seeds)]
-plt.boxplot(data, labels=labels, showfliers=False)
+plt.boxplot(data, tick_labels=labels, showfliers=False)
 for i, d in enumerate(data):
     plt.scatter(np.full(len(d), i + 1) + np.random.default_rng(i).normal(0, 0.04, len(d)), d, s=12, c='k', alpha=0.6)
 plt.ylabel('steps to 90% exact on A (400 = censored)'); plt.tight_layout()

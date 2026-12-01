@@ -2,11 +2,11 @@
  "name": "main",
  "tag": "m",
  "ops": {
-  "A": "sort",
+  "A": "runsum",
   "B": "add3",
-  "C": "rev",
-  "D": "add7",
-  "X": "runsum"
+  "C": "sort",
+  "D": "shift",
+  "X": "add7"
  },
  "model": {
   "n_layer": 2,
@@ -26,11 +26,11 @@
   "target": 0.9
  },
  "lambdas": [
-  0.25,
-  0.5,
-  1,
-  2,
-  4
+  0.05,
+  0.1,
+  0.2,
+  0.35,
+  0.7
  ],
  "eval_seed_dev": 4242,
  "eval_seed_test": 4343

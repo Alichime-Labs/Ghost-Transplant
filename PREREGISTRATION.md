@@ -19,17 +19,27 @@ H3 (H1 survives a more distant recipient trained D then B).
 
 | symbol | task | operation on 6 digits |
 |---|---|---|
-| A | rev | reverse the sequence |
-| B | swap | swap adjacent pairs (1,2)(3,4)(5,6) |
+| A | runsum | running sum mod 10 |
+| B | add3 | add 3 mod 10 to every digit |
 | C | sort | ascending sort |
-| D | add7 | add 7 mod 10 |
-| X | runsum | running sum mod 10 |
+| D | shift | rotate the sequence left by one position |
+| X | add7 | add 7 mod 10 to every digit |
 
-Task choice was made in the pilot phase: four (A,B,C) combinations were screened on pilot
-seed 0 for learnability, complete forgetting of A and H0 signal. The screening used the data
-split described below *before* a defect in it was found and fixed (see RESEARCH_LOG.md);
-under the fix, the 3-seed pilot re-verifies the chosen combination before this document is
-committed. Screening results are kept in `results/tables/screen_oldsplit.csv`.
+Task choice was made in the pilot phase, on pilot seed 0, with the fixed split. Candidates were
+screened for: every model learning its phase-1 task, H and N learning B *equally well*, A
+forgotten by both, and an H0 signal. Two rounds were rejected:
+
+- B=swap gave phase-1-dependent B competence (H, rev then swap: 84.8% vs N 100%; with A=sort the
+  asymmetry reversed, 100% vs 88.1%), so H0 would be confounded by unequal B learning.
+- A=sort / C=rev was rejected because a fixed-position phase-1 task (rev) leaves a copy-bias
+  trap: add3 then stalls at a training loss of 0.33 and 1.4% exact accuracy for one recipient
+  seed, while after sort or runsum add3 is learned to 100.0% (6/6 observed donor pairs).
+
+The chosen combination gives 100.0% on B for every phase-1 history, a fully learned A (runsum
+100.0% in phase 1), complete forgetting (0.0% after B), and H0 = 100 vs 295 steps on pilot seed 0
+(pilot at lambda=1: g 130, gX 195, gnull 240, noise 340, R 285). Screening tables:
+`results/tables/screen_oldsplit.csv` (first, invalid split), `results/tables/screen2.json`,
+and the 3-seed pilot in `results/analysis_pilot`.
 
 Format: `[cmd] d1..d6 [SEP] o1..o6 [EOS]`, causal next-token model, loss on the 7 output
 positions. Vocabulary 19 = 10 digits + 7 commands + SEP + EOS. Exact-sequence accuracy =
@@ -63,12 +73,13 @@ every model. Donors per seed:
 - Q: C then B with different data seeds, different batch-order seeds and init -> g_null = N - Q.
 - R: C then B with different data seeds, different batch-order seeds and init (the recipient).
 
-Seeds for seed index s (exactly `seed_params` in `scripts/build_manifest.py`): init seeds
+Seeds for seed index s (exactly `seed_params` in `scripts/build_manifest.py`; data seeds
+select permutations of the 950,000 non-holdout strings): init seeds
 1001+s, 1002+s, 1003+s, 1004+s, 1005+s for H,N,P,Q,R; phase-1 data 1100+s (H,N,P) and
 1700+s (P's X phase); B data 1200+s; recipient data 1300+s / 1400+s; Q data 1500+s /
 1600+s; batch-order seeds 1900+s (phase 1), 2000+s (B), 2100+s / 2200+s (recipient),
-2300+s / 2400+s (Q); relearning data 2600+s and batch order 2700+s. Data seeds select the
-permutation of the 10^6 inputs; the train/dev/test slices are disjoint for every seed.
+2300+s / 2400+s (Q); relearning data 2600+s and batch order 2700+s. No holder of a data
+seed can reach a dev or test input: the evaluation pools live in the global 5% holdout.
 
 ## 4. Conditions (all from the same R per seed)
 
@@ -79,13 +90,22 @@ permutation of the 10^6 inputs; the train/dev/test slices are disjoint for every
 5. R + lambda*g_null, g_null = N - Q, two C-then-B models with different seeds, norm-matched.
 6. H and N themselves (H0 reference).
 
-lambda in {0.25, 0.5, 1, 2, 4}, selected **on development seeds 21, 22, 23** separately for
-each of conditions 2-5, with an identical budget (3 seeds x 5 lambdas per condition).
-Selection rule, fixed in advance: minimize (#censored runs, median steps to 90%), then the
-smaller lambda. No test-seed information enters lambda selection.
+lambda in {0.05, 0.1, 0.2, 0.35, 0.7}, selected **on development seeds 21, 22, 23** separately
+for each of conditions 2-5, with an identical budget (3 seeds x 5 lambdas per condition).
+Selection rule, fixed in advance: among lambdas whose B step-0 accuracy is within 5 percentage
+points of the untransplanted recipient R (the same guard H1 uses, so the B solution must
+survive), minimize (#censored runs, median steps to 90%), then the smaller lambda; if no lambda
+qualifies, take the lambda with the smallest B drop and report that H1 fails the B guard.
+No test-seed information enters lambda selection.
+
+The grid was chosen from pilot-seed-0 measurements of B accuracy as a function of lambda, made
+before any development run: B stays at 100% for lambda <= 0.15 and is destroyed at lambda >= 0.5
+(g: 93.8% at 0.25, 80.9% at 0.35, 51.6% at 0.5, 0.4% at 1.0). The grid therefore spans the
+B-preserving regime and its breakdown. The earlier pilot at lambda = 1 (g 175 steps, noise 140,
+R 295, both transplants at 0% B) is reported as pilot evidence, not as a test result.
 
 Relearning: base weights + lambda*u, then train on A with a fresh optimizer and identical
-batch streams for every condition (same data seed 11000+s and batch seed 1500+s), maximum
+batch streams for every condition (same data seed 2600+s and batch seed 2700+s), maximum
 500 steps, evaluation every 5 steps on 256 held-out examples, target 90% exact accuracy.
 Runs that never reach 90% are censored at 500, not dropped.
 
@@ -123,7 +143,8 @@ same donors, same rules.
 ## 7. Declared variant
 
 g averaged over K donor pairs, K in {3,5}, with the same averaging applied to g_X and g_null.
-Run on test seeds 101-105 only (compute-bound, declared in advance). Because the development
+Run on test seeds 101-103 only (compute-bound, declared in advance; three seeds, not ten).
+Because the development
 sweep does not cover averaged ghosts, the averaged ghosts reuse the lambda selected for the
 corresponding K=1 condition. This is a declared budget shortcut, fixed before any test run.
 
@@ -136,9 +157,10 @@ additional exploratory analyses are labelled exploratory and cannot change these
 
 ## 9. Power and projected compute (measured before the test run)
 
-One 1200-step donor trains in 107 s; one 500-step, 5-step-resolution relearning run takes
-~30-35 s on 2 concurrent workers (i5-6200U, CPU only). Projected main experiment: 50 donor
-models + 70 relearning runs ~= 65 min on 2 workers; dev sweep ~25 min; pilot ~20 min.
+Measured on 4 concurrent single-thread workers (i5-6200U, CPU only, 2 physical cores):
+one 1200-step donor takes ~180 s, one relearning run ~105 s, aggregate throughput ~20
+training steps/s. Projected main experiment: 50 donors + 70 relearnings ~= 70 min; dev sweep
+(78 runs) ~= 40 min; 3-seed pilot ~= 20 min; K variant (24 runs) ~= 18 min.
 
 ## 10. Stopping rule
 
