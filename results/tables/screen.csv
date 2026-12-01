@@ -1,0 +1,4 @@
+combo,A,B,C,A_H_after_B,A_N_after_B,gap_pp,B_H,B_N,H_steps,N_steps,ratio,censored,A_after_phase1,C_after_phase1,B_after_phase2_H,B_after_phase2_N
+c1,rev,add3,sort,0.0,0.0,0.0,100.0,100.0,120,110,1.0909090909090908,0,100.0,98.2421875,100.0,100.0
+c2,rev,swap,sort,0.78125,0.78125,0.0,100.0,100.0,60,240,0.25,0,100.0,98.2421875,100.0,100.0
+c3,rev,sort,add3,0.390625,0.390625,0.0,97.65625,98.4375,50,40,1.25,0,100.0,100.0,96.2890625,98.828125

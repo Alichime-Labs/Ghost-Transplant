@@ -1,0 +1,17 @@
+START c1_s0_p0_H
+DONE c1_s0_p0_H 107.5s
+START c1_s0_p0_re_H
+DONE c1_s0_p0_re_H 22.8s
+START c2_s0_p0_H
+DONE c2_s0_p0_H 117.3s
+START c2_s0_p0_re_H
+DONE c2_s0_p0_re_H 12.1s
+START c3_s0_p0_H
+DONE c3_s0_p0_H 106.4s
+START c3_s0_p0_re_H
+DONE c3_s0_p0_re_H 10.0s
+START c4_s0_p0_H
+DONE c4_s0_p0_H 109.0s
+START c4_s0_p0_re_H
+DONE c4_s0_p0_re_H 22.1s
+shard finished

@@ -1,0 +1,15 @@
+{"run_id": "c1_s0_p0_N", "kind": "train", "status": "done", "elapsed": 105.84869527816772, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119521.9910858}
+{"run_id": "c1_s0_p0_H", "kind": "train", "status": "done", "elapsed": 107.47200727462769, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119523.6165564}
+{"run_id": "c1_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 22.0040602684021, "steps_to_target": 110, "censored": false, "n_params": null, "ts": 1796119543.9955335}
+{"run_id": "c1_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 22.75346326828003, "steps_to_target": 120, "censored": false, "n_params": null, "ts": 1796119546.3708212}
+{"run_id": "c2_s0_p0_N", "kind": "train", "status": "done", "elapsed": 114.84435772895813, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119658.8402874}
+{"run_id": "c2_s0_p0_H", "kind": "train", "status": "done", "elapsed": 117.25545907020569, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119663.6268816}
+{"run_id": "c2_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 12.135157346725464, "steps_to_target": 60, "censored": false, "n_params": null, "ts": 1796119675.7623656}
+{"run_id": "c2_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 36.46575593948364, "steps_to_target": 240, "censored": false, "n_params": null, "ts": 1796119695.3063934}
+{"run_id": "c3_s0_p0_H", "kind": "train", "status": "done", "elapsed": 106.41284203529358, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119782.175528}
+{"run_id": "c3_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 10.016166687011719, "steps_to_target": 50, "censored": false, "n_params": null, "ts": 1796119792.192106}
+{"run_id": "c3_s0_p0_N", "kind": "train", "status": "done", "elapsed": 103.97119212150574, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119799.2779024}
+{"run_id": "c3_s0_p0_re_N", "kind": "relearn", "status": "done", "elapsed": 8.26250696182251, "steps_to_target": 40, "censored": false, "n_params": null, "ts": 1796119807.5407505}
+{"run_id": "c4_s0_p0_H", "kind": "train", "status": "done", "elapsed": 109.03809452056885, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119901.2305112}
+{"run_id": "c4_s0_p0_N", "kind": "train", "status": "done", "elapsed": 110.99444222450256, "steps_to_target": null, "censored": null, "n_params": null, "ts": 1796119918.5355136}
+{"run_id": "c4_s0_p0_re_H", "kind": "relearn", "status": "done", "elapsed": 22.051941633224487, "steps_to_target": 140, "censored": false, "n_params": null, "ts": 1796119923.2827673}

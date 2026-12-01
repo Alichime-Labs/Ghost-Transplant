@@ -1,0 +1,37 @@
+{
+ "model": {
+  "n_layer": 2,
+  "d": 128,
+  "n_head": 4
+ },
+ "batch": 64,
+ "lr": 0.001,
+ "wd": 0.01,
+ "phase1_steps": 600,
+ "phase2_steps": 600,
+ "warmup": 40,
+ "relearn": {
+  "max_steps": 400,
+  "eval_every": 10,
+  "eval_n": 256,
+  "target": 0.9
+ },
+ "lambdas": [
+  0.25,
+  0.5,
+  1,
+  2,
+  4
+ ],
+ "eval_seed_dev": 4242,
+ "eval_seed_test": 4343,
+ "name": "c3",
+ "tag": "c3",
+ "ops": {
+  "A": "rev",
+  "B": "sort",
+  "C": "add3",
+  "X": "runsum",
+  "D": "add7"
+ }
+}
