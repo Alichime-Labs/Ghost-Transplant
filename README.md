@@ -7,9 +7,9 @@ negative. **v2** fixes that flaw — one checkpoint W0 per seed, every model bra
 finds something that v1 could not see: the ghost of a forgotten skill is a large, reproducible
 relearning accelerator, but it is **not** a transportable skill. It works by pulling the recipient
 back into the optimisation basin the donor came from, and it buys that speed by damaging the skill
-the recipient already had. The pre-registered hypothesis H1 therefore **fails**, on its own terms,
-twice: once on the effect size, and once on the guard that forbids paying for speed with the kept
-skill.
+the recipient already had. The pre-registered hypothesis H1 therefore **fails** — not on the
+effect, which is large and replicates on fresh seeds, but on the guard that forbids paying for
+speed with the skill the recipient already had.
 
 That negative is the result. The numbers below are produced by the scripts in `scripts/` from the
 run logs in `results/`; none are typed in by hand.
