@@ -6,6 +6,9 @@ from ghost.model import build_model
 
 
 def test_resume_is_bit_exact():
+    # production runs are single-threaded; fix the thread count so this test cannot depend on
+    # whatever a previous test left behind
+    T.set_threads(1)
     torch.manual_seed(0)
     m1 = build_model({})
     s1 = tasks.BatchStream('rev', 5, 'train', 16, 3)

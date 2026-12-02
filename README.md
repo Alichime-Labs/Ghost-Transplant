@@ -29,6 +29,9 @@ run and were not changed afterwards.
 - **H2 (step-0 accuracy) FAILS.** Adding g leaves step-0 accuracy on A at exactly 0.0% for every
   seed: the ghost does not contain a usable skill by itself.
 - **H3 (distant recipient) not evaluated**, as pre-registered (only if H1 passes).
+- **K variant (declared robustness check).** Averaging the ghost over 3 or 5 donor pairs speeds
+  every condition up equally (g 230/220 steps against 250 at K=1, median of seeds 101-103) and
+  still leaves the null ghost fastest at K=5 (210 against 220).
 
 Details, tables, plots and the lambda sweep: [RESULTS.md](RESULTS.md). The pre-registration is
 [PREREGISTRATION.md](PREREGISTRATION.md); the running record, including failures and corrections,
