@@ -1,0 +1,17 @@
+START v2d_s211_p0_H
+DONE v2d_s211_p0_H 426.5s
+START v2d_s211_p0_P
+DONE v2d_s211_p0_P 332.4s
+START v2d_s211_p0_R
+DONE v2d_s211_p0_R 286.3s
+START v2d_s211_p0_re_g_l0.25
+DONE v2d_s211_p0_re_g_l0.25 132.9s
+START v2d_s211_p0_re_g_l1
+DONE v2d_s211_p0_re_g_l1 95.7s
+START v2d_s211_p0_re_gX_l0.25
+DONE v2d_s211_p0_re_gX_l0.25 133.0s
+START v2d_s211_p0_re_gX_l1
+DONE v2d_s211_p0_re_gX_l1 215.6s
+START v2d_s211_p0_re_gnull_l0.25
+DONE v2d_s211_p0_re_gnull_l0.25 107.0s
+START v2d_s211_p0_re_gnull_l1

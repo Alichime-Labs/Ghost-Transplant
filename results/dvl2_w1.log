@@ -1,0 +1,27 @@
+START v2d_s211_p0_re_gnull_l1
+DONE v2d_s211_p0_re_gnull_l1 375.8s
+START v2d_s211_p0_re_noise_l1
+DONE v2d_s211_p0_re_noise_l1 187.2s
+START v2d_s212_p0_N
+DONE v2d_s212_p0_N 308.3s
+START v2d_s213_p0_P
+DONE v2d_s213_p0_P 197.2s
+START v2d_s212_p0_re_R
+DONE v2d_s212_p0_re_R 129.4s
+START v2d_s212_p0_re_g_l1.5
+DONE v2d_s212_p0_re_g_l1.5 72.6s
+START v2d_s212_p0_re_gX_l1.5
+DONE v2d_s212_p0_re_gX_l1.5 210.8s
+START v2d_s212_p0_re_gnull_l1.5
+DONE v2d_s212_p0_re_gnull_l1.5 213.8s
+START v2d_s212_p0_re_noise_l1.5
+DONE v2d_s212_p0_re_noise_l1.5 88.9s
+START v2d_s213_p0_re_g_l0.25
+DONE v2d_s213_p0_re_g_l0.25 110.8s
+START v2d_s213_p0_re_gX_l0.25
+DONE v2d_s213_p0_re_gX_l0.25 134.6s
+START v2d_s213_p0_re_gnull_l0.25
+DONE v2d_s213_p0_re_gnull_l0.25 64.6s
+START v2d_s213_p0_re_noise_l0.25
+DONE v2d_s213_p0_re_noise_l0.25 74.7s
+shard finished

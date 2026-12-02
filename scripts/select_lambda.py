@@ -24,8 +24,13 @@ for sp in re_:
         continue
     d = load_json(fp)
     bop[sp['exp_seed']] = sp['eval_ops'][1]
-    rows[(sp['exp_seed'], sp['condition'])] = {'steps': d['steps_to_target'], 'cens': d['censored']}
-    bacc[(sp['exp_seed'], sp['condition'])] = d['step0'][sp['eval_ops'][1]]['exact'] * 100
+    if '_l' in sp['condition']:
+        lam = float(sp['condition'].split('_l')[1])
+        condname = sp['condition'].rsplit('_l', 1)[0]
+    else:
+        lam, condname = 1.0, sp['condition']
+    rows[(sp['exp_seed'], condname, lam)] = {'steps': d['steps_to_target'], 'cens': d['censored']}
+    bacc[(sp['exp_seed'], condname, lam)] = d['step0'][sp['eval_ops'][1]]['exact'] * 100
 
 lines = ['| condition | lambda | median steps | censored | mean B drop (pp) | B ok | per-seed steps |',
          '|---|---|---|---|---|---|---|']
@@ -33,16 +38,15 @@ sel = {}
 for cond in ['g', 'noise', 'gX', 'gnull']:
     table, qualify = [], []
     for lam in lams:
-        key = f'{cond}_l{lam}'
         steps, cens, drops = [], 0, []
         for s in seeds:
-            r = rows.get((s, key))
+            r = rows.get((s, cond, lam))
             if r is None:
                 continue
             steps.append(r['steps'])
             cens += int(r['cens'])
-            b = bacc.get((s, key))
-            br = bacc.get((s, 'R'))
+            b = bacc.get((s, cond, lam))
+            br = bacc.get((s, 'R', 1.0)) or bacc.get((s, 'R', None))
             if b is not None and br is not None:
                 drops.append(b - br)
         if not steps:

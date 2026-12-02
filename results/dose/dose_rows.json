@@ -1,0 +1,93 @@
+[
+ {
+  "seed": 201,
+  "dose": 0,
+  "A_H": 100.0,
+  "A_N": 0.0,
+  "H_steps": 5,
+  "H_cens": false,
+  "g_steps": 40,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 4.1015625,
+  "noise_steps": 240
+ },
+ {
+  "seed": 201,
+  "dose": 25,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 30,
+  "H_cens": false,
+  "g_steps": 65,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 3.90625,
+  "noise_steps": 240
+ },
+ {
+  "seed": 201,
+  "dose": 50,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 90,
+  "H_cens": false,
+  "g_steps": 170,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 0.0,
+  "noise_steps": 240
+ },
+ {
+  "seed": 201,
+  "dose": 100,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 80,
+  "H_cens": false,
+  "g_steps": 145,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 4.4921875,
+  "noise_steps": 240
+ },
+ {
+  "seed": 201,
+  "dose": 200,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 80,
+  "H_cens": false,
+  "g_steps": 170,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 6.0546875,
+  "noise_steps": 240
+ },
+ {
+  "seed": 201,
+  "dose": 400,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 140,
+  "H_cens": false,
+  "g_steps": 115,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 6.0546875,
+  "noise_steps": null
+ },
+ {
+  "seed": 201,
+  "dose": 600,
+  "A_H": 0.0,
+  "A_N": 0.0,
+  "H_steps": 105,
+  "H_cens": false,
+  "g_steps": 130,
+  "g_cens": false,
+  "g_A0": 0.0,
+  "g_B0": 8.0078125,
+  "noise_steps": null
+ }
+]

@@ -1,0 +1,29 @@
+START v2_s201_p0_re_g_d0_l0.1
+DONE v2_s201_p0_re_g_d0_l0.1 227.4s
+START v2_s201_p0_re_g_d25_l0.1
+DONE v2_s201_p0_re_g_d25_l0.1 235.3s
+START v2_s201_p0_re_g_d50_l0.1
+DONE v2_s201_p0_re_g_d50_l0.1 261.7s
+START v2_s201_p0_re_g_d100_l0.1
+DONE v2_s201_p0_re_g_d100_l0.1 229.2s
+START v2_s201_p0_re_g_d200_l0.1
+DONE v2_s201_p0_re_g_d200_l0.1 220.6s
+START v2_s201_p0_re_g_d400_l0.1
+DONE v2_s201_p0_re_g_d400_l0.1 189.2s
+START v2_s201_p0_re_g_d600_l0.1
+DONE v2_s201_p0_re_g_d600_l0.1 158.6s
+START v2_s202_p0_re_g_d0_l0.1
+DONE v2_s202_p0_re_g_d0_l0.1 148.4s
+START v2_s202_p0_re_g_d25_l0.1
+DONE v2_s202_p0_re_g_d25_l0.1 152.7s
+START v2_s202_p0_re_g_d50_l0.1
+DONE v2_s202_p0_re_g_d50_l0.1 156.5s
+START v2_s202_p0_re_g_d100_l0.1
+DONE v2_s202_p0_re_g_d100_l0.1 133.8s
+START v2_s202_p0_re_g_d200_l0.1
+DONE v2_s202_p0_re_g_d200_l0.1 132.2s
+START v2_s202_p0_re_g_d400_l0.1
+DONE v2_s202_p0_re_g_d400_l0.1 149.9s
+START v2_s202_p0_re_g_d600_l0.1
+DONE v2_s202_p0_re_g_d600_l0.1 190.1s
+shard finished

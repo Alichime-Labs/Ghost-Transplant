@@ -1,0 +1,19 @@
+START v2_s202_p0_re_Nd25
+DONE v2_s202_p0_re_Nd25 85.9s
+START v2_s202_p0_Nd100
+DONE v2_s202_p0_Nd100 26.1s
+START v2_s202_p0_re_Nd100
+DONE v2_s202_p0_re_Nd100 90.8s
+START v2_s202_p0_re_g_d100
+DONE v2_s202_p0_re_g_d100 72.8s
+START v2_s202_p0_re_Nd200
+DONE v2_s202_p0_re_Nd200 108.5s
+START v2_s202_p0_Nd400
+DONE v2_s202_p0_Nd400 171.5s
+START v2_s202_p0_re_Nd400
+DONE v2_s202_p0_re_Nd400 85.0s
+START v2_s202_p0_re_g_d400
+DONE v2_s202_p0_re_g_d400 86.1s
+START v2_s202_p0_re_Nd600
+DONE v2_s202_p0_re_Nd600 92.4s
+shard finished

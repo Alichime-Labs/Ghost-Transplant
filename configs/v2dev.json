@@ -1,0 +1,54 @@
+{
+ "name": "v2dev",
+ "tag": "v2d",
+ "ops": {
+  "A": "runsum",
+  "B": "add3",
+  "C": "sort",
+  "D": "shift",
+  "X": "add7"
+ },
+ "model": {
+  "n_layer": 2,
+  "d": 128,
+  "n_head": 4
+ },
+ "batch": 64,
+ "lr": 0.001,
+ "wd": 0.01,
+ "phase1_steps": 600,
+ "phase2_steps": 600,
+ "warmup": 40,
+ "relearn": {
+  "max_steps": 500,
+  "eval_every": 5,
+  "eval_n": 256,
+  "target": 0.9
+ },
+ "lambdas": [
+  0.25,
+  0.5,
+  1,
+  1.5
+ ],
+ "poscontrol": {
+  "lambdas": [
+   0.5,
+   1,
+   1.5
+  ]
+ },
+ "doses": [
+  0,
+  25,
+  50,
+  100,
+  200,
+  400,
+  600
+ ],
+ "dose_lambda": 1,
+ "eval_seed_dev": 4242,
+ "eval_seed_test": 4343,
+ "shared_w0": true
+}

@@ -340,3 +340,32 @@ vs 270 (median steps). Averaging therefore removes donor-specific noise - for al
 equally. It does not create an A-specific advantage: at K=5 the null ghost is still the fastest
 (210 vs 220 for g), and at K=3 they tie (230 vs 230). All B step-0 accuracies remain 100.0%.
 Table: `results/tables/k_variant.md`.
+
+## v2 (2026-12-02): shared-W0 design
+
+**Why.** v1 gave every model its own random initialisation, so `g = H - N` mixed the A-vs-C
+difference with two independent initialisations and their downstream noise, and the recipient
+lived in a different basin. v2 branches every model in a seed from one recorded checkpoint W0
+(random init, `kind: w0`, weights hash stored in `w0.json`).
+
+**Design.** Per seed: W0; H = A then B; N = C then B (same phase-1 data seed and batch order as
+H, same B stream); P = X then B (H's B stream); Q = C then B with independent data and order;
+R = C then B with different data and order, same W0. All models now differ only in task
+history, data and batch order, never in initialisation. The v1 arm (independent inits) is kept
+as a comparison arm built by rewriting the same manifest.
+
+**Order of work.**
+1. Positive control: H0 = W0 + A only, N0 = W0 + C only, R0 = W0 + C (different data);
+   transplant `H0 - N0` into R0 at lambda 0.5/1.0/1.5, against a norm-matched noise control.
+   This must work, or the pipeline is broken.
+2. Forgetting dose: H_d = A then B for d steps in {0,25,50,100,200,400,600}; N_d likewise from
+   C. Record H_d's A accuracy and relearning speed, and the transplant's relearning speed.
+3. Dev lambda sweep on shared W0 (seeds 211-213), then freeze PREREGISTRATION_V2.md.
+4. Main shared-W0 run, 10 fresh test seeds 301-310, conditions R, g, noise, gX, gnull, H, N,
+   plus the v1 independent-init arm for comparison.
+5. Ladder (ghost cleaning, extraction, optimised ghost, regime changes) only if H1 fails; every
+   rung is declared before it is run and anything found is exploratory until confirmed on
+   fresh seeds.
+
+**Pre-declared seeds.** controls/dose 201-202; development 211-213; confirmation 301-310. None
+of these was used in v1 (v1: 0,9,10 pilot; 21-23 dev; 101-110 test).

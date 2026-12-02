@@ -168,7 +168,7 @@ def build(mode, cfg, seeds, lambdas, out):
             continue
         if mode not in ('poscontrol',):
             specs += donor_specs(cfg, s)
-        if mode not in ('poscontrol', 'dose'):
+        if mode not in ('poscontrol',):
             specs.append(recipient_spec(cfg, s))
         if mode == 'pilot':
             for cond, base in [('R', R), ('H', f'{pre_of(cfg, s)}_H'), ('N', f'{pre_of(cfg, s)}_N')]:

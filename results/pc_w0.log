@@ -1,0 +1,13 @@
+START v2_s201_p0_W0
+DONE v2_s201_p0_W0 0.1s
+START v2_s201_p0_re_R0
+DONE v2_s201_p0_re_R0 102.3s
+START v2_s201_p0_re_tvnoise_l1
+DONE v2_s201_p0_re_tvnoise_l1 62.7s
+START v2_s202_p0_H0
+DONE v2_s202_p0_H0 73.3s
+START v2_s202_p0_re_tv_l0.5
+DONE v2_s202_p0_re_tv_l0.5 32.8s
+START v2_s202_p0_re_tv_l1.5
+DONE v2_s202_p0_re_tv_l1.5 17.1s
+shard finished
