@@ -1,5 +1,6 @@
 """Training, evaluation, transplant composition, and run execution."""
 
+import hashlib
 import json
 import os
 import time
@@ -120,12 +121,39 @@ def write_json(path, obj):
     os.replace(tmp, path)
 
 
+def execute_w0(spec, root):
+    """Materialise a shared starting checkpoint W0 (random init at a fixed seed)."""
+    rd = run_dir_for(root, spec['run_id'])
+    os.makedirs(rd, exist_ok=True)
+    torch.manual_seed(int(spec['seed']))
+    model = build_model(spec.get('model', {}))
+    sd = {k: v.clone() for k, v in model.state_dict().items()}
+    torch.save(sd, os.path.join(rd, 'weights.pt'))
+    h = hashlib.sha256()
+    for k in sorted(sd):
+        h.update(k.encode())
+        h.update(sd[k].numpy().tobytes())
+    meta = {'run_id': spec['run_id'], 'kind': 'w0', 'seed': int(spec['seed']),
+            'n_params': model.n_params(), 'sha256': h.hexdigest(),
+            'config': spec.get('config'), 'exp_seed': spec.get('exp_seed')}
+    write_json(os.path.join(rd, 'w0.json'), meta)
+    write_json(os.path.join(rd, 'status.json'), {'status': 'done', 'elapsed': 0.0})
+    write_json(os.path.join(rd, 'train_log.json'), {'run_id': spec['run_id'], 'phases': [],
+                                                    'w0': True, 'elapsed': 0.0,
+                                                    'n_params': model.n_params()})
+
+
 def execute_train(spec, root):
     rd = run_dir_for(root, spec['run_id'])
     os.makedirs(rd, exist_ok=True)
     torch.manual_seed(int(spec.get('seed', 0)))
     cfg = spec.get('model', {})
     model = build_model(cfg)
+    init_from = spec.get('init_from')
+    if init_from and not os.path.exists(os.path.join(rd, 'ckpt.pt')):
+        src = torch.load(os.path.join(run_dir_for(root, init_from), 'weights.pt'),
+                         map_location='cpu', weights_only=False)
+        model.load_state_dict(src)
     ckpt_path = os.path.join(rd, 'ckpt.pt')
     phases = spec['phases']
     state = None
@@ -135,7 +163,7 @@ def execute_train(spec, root):
     if state is not None:
         model.load_state_dict(state['model'])
         phase_start, step_start = state['phase'], state['step']
-    log = {'run_id': spec['run_id'], 'phases': []}
+    log = {'run_id': spec['run_id'], 'phases': [], 'init_from': init_from}
     t0 = time.time()
     for i, ph in enumerate(phases):
         if i < phase_start:
@@ -270,6 +298,8 @@ def execute_relearn(spec, root):
 
 def execute(spec, root):
     kind = spec['kind']
+    if kind == 'w0':
+        return execute_w0(spec, root)
     if kind == 'train':
         return execute_train(spec, root)
     if kind == 'relearn':

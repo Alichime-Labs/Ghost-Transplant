@@ -14,7 +14,7 @@ p.add_argument('--ledger', default='results/ledger.jsonl')
 args = p.parse_args()
 T.set_threads(args.threads)
 specs = [json.loads(l) for l in open(args.manifest) if l.strip()]
-specs = [s for s in specs if s.get('kind') in ('train', 'relearn')]
+specs = [s for s in specs if s.get('kind') in ('train', 'relearn', 'w0')]
 mine = specs[args.shard::args.nshards]
 t_start = time.time()
 os.makedirs(os.path.dirname(args.ledger) or '.', exist_ok=True)
@@ -28,6 +28,8 @@ def log_event(ev):
 
 def deps_ready(spec):
     """A relearning run needs the weights of every model it composes or references."""
+    if spec.get('kind') == 'train' and spec.get('init_from'):
+        return os.path.exists(os.path.join(T.run_dir_for(args.root, spec['init_from']), 'weights.pt'))
     if spec.get('kind') != 'relearn':
         return True
     src = spec['source']

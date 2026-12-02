@@ -21,6 +21,7 @@ def seed_params(s, offset=0):
         'bs1r': b + 1100 + s, 'bsBr': b + 1200 + s,
         'bs1q': b + 1300 + s, 'bsBq': b + 1400 + s,
         'data_rel': b + 1600 + s, 'bs_rel': b + 1700 + s,
+        'w0': b + 1900 + s,
     }
 
 
@@ -28,6 +29,18 @@ def pre_of(cfg, s, pair=0):
     t = cfg.get('tag', '')
     t = (t + '_') if t else ''
     return f'{t}s{s}_p{pair}'
+
+
+def w0_spec(cfg, s):
+    p = seed_params(s)
+    return {'run_id': f'{pre_of(cfg, s)}_W0', 'kind': 'w0', 'seed': p['w0'],
+            'model': cfg['model'], 'config': cfg['name'], 'exp_seed': s}
+
+
+def _with_init(spec, cfg, s):
+    if cfg.get('shared_w0', True):
+        spec['init_from'] = f'{pre_of(cfg, s)}_W0'
+    return spec
 
 
 def donor_specs(cfg, s, pair=0, which=('H', 'N', 'P', 'Q')):
@@ -113,10 +126,39 @@ def cond_sources(cfg, s, K=1):
     }
 
 
+def single_phase_spec(cfg, s, name, op, data_seed, batch_seed, init, eval_ops=None):
+    return {'run_id': f'{pre_of(cfg, s)}_{name}', 'kind': 'train',
+            'phases': [{'op': op, 'data_seed': data_seed, 'batch_seed': batch_seed,
+                        'steps': cfg['phase1_steps']}],
+            'eval_after_all': eval_ops or [cfg['ops']['A'], cfg['ops']['B'], cfg['ops']['C']],
+            'eval_seed': cfg['eval_seed_dev'], 'model': cfg['model'], 'batch': cfg['batch'],
+            'lr': cfg['lr'], 'wd': cfg['wd'], 'seed': init, 'config': cfg['name'],
+            'exp_seed': s}
+
+
+def dose_specs(cfg, s, d):
+    """H_d = A then B for d steps; N_d = C then B for d steps; same W0 and same B stream."""
+    p = seed_params(s)
+    ops = cfg['ops']
+    out = []
+    for name, op1, init in [('Hd', ops['A'], p['init_h']), ('Nd', ops['C'], p['init_n'])]:
+        out.append({'run_id': f'{pre_of(cfg, s)}_{name}{d}', 'kind': 'train',
+                    'phases': [{'op': op1, 'data_seed': p['data1'], 'batch_seed': p['bs1'],
+                                'steps': cfg['phase1_steps']},
+                               {'op': ops['B'], 'data_seed': p['dataB'], 'batch_seed': p['bsB'],
+                                'steps': d}],
+                    'eval_after_all': [ops['A'], ops['B'], ops['C']],
+                    'eval_seed': cfg['eval_seed_dev'], 'model': cfg['model'],
+                    'batch': cfg['batch'], 'lr': cfg['lr'], 'wd': cfg['wd'],
+                    'seed': init, 'config': cfg['name'], 'exp_seed': s})
+    return out
+
+
 def build(mode, cfg, seeds, lambdas, out):
     specs = []
     split = 'test'
     for s in seeds:
+        specs.append(w0_spec(cfg, s))
         R = f'{pre_of(cfg, s)}_R'
         if mode == 'screen':
             specs += donor_specs(cfg, s, which=('H', 'N'))
@@ -124,8 +166,10 @@ def build(mode, cfg, seeds, lambdas, out):
                 specs.append(relearn_spec(cfg, s, cond, base, [], 1.0, 'dev',
                                           eval_ops=[cfg['ops']['A'], cfg['ops']['B'], cfg['ops']['C']]))
             continue
-        specs += donor_specs(cfg, s)
-        specs.append(recipient_spec(cfg, s))
+        if mode not in ('poscontrol',):
+            specs += donor_specs(cfg, s)
+        if mode not in ('poscontrol', 'dose'):
+            specs.append(recipient_spec(cfg, s))
         if mode == 'pilot':
             for cond, base in [('R', R), ('H', f'{pre_of(cfg, s)}_H'), ('N', f'{pre_of(cfg, s)}_N')]:
                 specs.append(relearn_spec(cfg, s, cond, base, [], 1.0, 'dev',
@@ -142,6 +186,41 @@ def build(mode, cfg, seeds, lambdas, out):
                 for lam in lambdas:
                     specs.append(relearn_spec(cfg, s, f'{cond}_l{lam}', R, terms, lam, 'dev',
                                               norm_ref_terms=ref, noise_seed=nseed))
+        elif mode == 'poscontrol':
+            p = seed_params(s)
+            ops = cfg['ops']
+            specs.append(single_phase_spec(cfg, s, 'H0', ops['A'], p['data1'], p['bs1'], p['init_h']))
+            specs.append(single_phase_spec(cfg, s, 'N0', ops['C'], p['data1'], p['bs1'], p['init_n']))
+            specs.append(single_phase_spec(cfg, s, 'R0', ops['C'], p['data1r'], p['bs1r'], p['init_r']))
+            R0 = f'{pre_of(cfg, s)}_R0'
+            specs.append(relearn_spec(cfg, s, 'R0', R0, [], 1.0, 'dev',
+                                      eval_ops=[ops['A'], ops['B'], ops['C']]))
+            H0, N0 = f'{pre_of(cfg, s)}_H0', f'{pre_of(cfg, s)}_N0'
+            for lam in cfg['poscontrol']['lambdas']:
+                specs.append(relearn_spec(cfg, s, f'tv_l{lam}', R0,
+                                          [(H0, 1.0), (N0, -1.0)], lam, 'dev',
+                                          eval_ops=[ops['A'], ops['B'], ops['C']]))
+                specs.append(relearn_spec(cfg, s, f'tvnoise_l{lam}', R0, [], lam, 'dev',
+                                          eval_ops=[ops['A'], ops['B'], ops['C']],
+                                          noise_seed=7777 + s))
+        elif mode == 'dose':
+            ops = cfg['ops']
+            specs.append(relearn_spec(cfg, s, 'R', R, [], 1.0, 'dev'))
+            for d in cfg['doses']:
+                specs += dose_specs(cfg, s, d)
+                for name in ('Hd', 'Nd'):
+                    rid = f'{pre_of(cfg, s)}_{name}{d}'
+                    specs.append(relearn_spec(cfg, s, f'{name}{d}', rid, [], 1.0, 'dev',
+                                              eval_ops=[ops['A'], ops['B']]))
+                specs.append(relearn_spec(cfg, s, f'g_d{d}', R,
+                                          [(f'{pre_of(cfg, s)}_Hd{d}', 1.0),
+                                           (f'{pre_of(cfg, s)}_Nd{d}', -1.0)],
+                                          cfg.get('dose_lambda', 1.0), 'dev',
+                                          eval_ops=[ops['A'], ops['B']]))
+                specs.append(relearn_spec(cfg, s, f'noise_d{d}', R, [],
+                                          cfg.get('dose_lambda', 1.0), 'dev',
+                                          eval_ops=[ops['A'], ops['B']],
+                                          noise_seed=9091 + s))
         elif mode == 'main':
             specs.append(relearn_spec(cfg, s, 'R', R, [], 1.0, split))
             specs.append(relearn_spec(cfg, s, 'H', f'{pre_of(cfg, s)}_H', [], 1.0, split))
@@ -158,6 +237,10 @@ def build(mode, cfg, seeds, lambdas, out):
                     terms, ref, nseed = cond_sources(cfg, s, K=K)[cond]
                     specs.append(relearn_spec(cfg, s, f'{cond}_K{K}', R, terms, lambdas[cond],
                                               split, norm_ref_terms=ref, noise_seed=nseed))
+    if cfg.get('shared_w0', True):
+        for sp in specs:
+            if sp.get('kind') == 'train':
+                sp['init_from'] = f"{pre_of(cfg, sp['exp_seed'])}_W0"
     seen, uniq = set(), []
     for sp in specs:
         if sp['run_id'] in seen:
@@ -173,7 +256,7 @@ def build(mode, cfg, seeds, lambdas, out):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', default='configs/base.json')
-    ap.add_argument('--mode', required=True, choices=['screen', 'pilot', 'dev', 'main', 'k'])
+    ap.add_argument('--mode', required=True, choices=['screen', 'pilot', 'dev', 'main', 'k', 'poscontrol', 'dose'])
     ap.add_argument('--seeds', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--lambda-file', default='results/lambda_selection.json')
