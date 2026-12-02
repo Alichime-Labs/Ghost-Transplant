@@ -305,3 +305,38 @@ headline run re-executed (`m_s101_p0_re_g`) on a fresh results directory: **310 
 to the original; learning curve identical; `weights_init.pt` and `weights.pt` hashes identical**
 (sha256 prefixes cad5e812f280893e and 951e50d5ea5cdf66). The pipeline is deterministic at this
 scale on this machine.
+
+### Exploratory variants (2 seeds, 101-102; not pre-registered, no decision weight)
+
+Built from the main donors at lambda=0.1 (the selected g lambda): single-layer and
+single-component ghosts, magnitude-pruned ghosts (largest 10% and 25% of entries), and a ghost
+with its projection onto g_X and g_null removed. 14 runs, ~7 min.
+
+| variant | median steps (2 seeds) |
+|---|---|
+| layer-0 attention only | 238 |
+| layer-0 MLP only | 265 |
+| layer-1 MLP only | 268 |
+| layer-1 attention only | 278 |
+| largest 10% of entries | 278 |
+| largest 25% of entries | 290 |
+| orthogonalised against g_X and g_null | 325 |
+| reference R | 265 |
+| reference g | 272 |
+| reference g_X | 318 |
+| reference g_null | 272 |
+| reference noise | 265 |
+
+Nothing beats the recipient except layer-0 attention (238 vs 265, two seeds, inside the noise
+seen across seeds), and removing the component shared with the other ghosts makes the
+transplant *slower* (325). No hidden positive signal in these directions. Table:
+`results/tables/exploration.md`.
+
+### K variant: donor-averaged ghosts (seeds 101-103, declared before the test)
+
+Averaging the ghost over K donor pairs (K=3, 5) makes every condition somewhat faster than the
+same condition at K=1 on the same seeds: g 230/220 vs 250, g_X 245/285 vs 315, g_null 230/210
+vs 270 (median steps). Averaging therefore removes donor-specific noise - for all ghosts
+equally. It does not create an A-specific advantage: at K=5 the null ghost is still the fastest
+(210 vs 220 for g), and at K=3 they tie (230 vs 230). All B step-0 accuracies remain 100.0%.
+Table: `results/tables/k_variant.md`.

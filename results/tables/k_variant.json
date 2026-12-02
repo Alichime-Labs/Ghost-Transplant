@@ -1,0 +1,167 @@
+{
+ "rows": [
+  {
+   "seed": 101,
+   "cond": "g",
+   "K": 3,
+   "steps": 300,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 310
+  },
+  {
+   "seed": 101,
+   "cond": "g",
+   "K": 5,
+   "steps": 310,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 310
+  },
+  {
+   "seed": 101,
+   "cond": "gX",
+   "K": 3,
+   "steps": 385,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 320
+  },
+  {
+   "seed": 101,
+   "cond": "gX",
+   "K": 5,
+   "steps": 285,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 320
+  },
+  {
+   "seed": 101,
+   "cond": "gnull",
+   "K": 3,
+   "steps": 265,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 240
+  },
+  {
+   "seed": 101,
+   "cond": "gnull",
+   "K": 5,
+   "steps": 265,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 240
+  },
+  {
+   "seed": 102,
+   "cond": "g",
+   "K": 3,
+   "steps": 230,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 235
+  },
+  {
+   "seed": 102,
+   "cond": "g",
+   "K": 5,
+   "steps": 205,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 235
+  },
+  {
+   "seed": 102,
+   "cond": "gX",
+   "K": 3,
+   "steps": 220,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 315
+  },
+  {
+   "seed": 102,
+   "cond": "gX",
+   "K": 5,
+   "steps": 230,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 315
+  },
+  {
+   "seed": 102,
+   "cond": "gnull",
+   "K": 3,
+   "steps": 230,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 305
+  },
+  {
+   "seed": 102,
+   "cond": "gnull",
+   "K": 5,
+   "steps": 210,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 305
+  },
+  {
+   "seed": 103,
+   "cond": "g",
+   "K": 3,
+   "steps": 205,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 250
+  },
+  {
+   "seed": 103,
+   "cond": "g",
+   "K": 5,
+   "steps": 220,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 250
+  },
+  {
+   "seed": 103,
+   "cond": "gX",
+   "K": 3,
+   "steps": 245,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 310
+  },
+  {
+   "seed": 103,
+   "cond": "gX",
+   "K": 5,
+   "steps": 360,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 310
+  },
+  {
+   "seed": 103,
+   "cond": "gnull",
+   "K": 3,
+   "steps": 200,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 270
+  },
+  {
+   "seed": 103,
+   "cond": "gnull",
+   "K": 5,
+   "steps": 190,
+   "cens": false,
+   "B0": 100.0,
+   "K1": 270
+  }
+ ],
+ "missing": []
+}

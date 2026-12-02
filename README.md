@@ -65,7 +65,7 @@ run uses those values and nothing else.
 
 ## Design in one paragraph
 
-All donors start from the same random initialisation family. H learns A (running sum) then
+All models start from independent random initialisations. H learns A (running sum) then
 B (add 3) until A is forgotten; N learns C (sort) then B with the same phase-1 data, the same
 B data and the same batch order. The ghost is g = H - N. The recipient R learns C then B from
 different data, different batch order and a different initialisation (R is never N). We add

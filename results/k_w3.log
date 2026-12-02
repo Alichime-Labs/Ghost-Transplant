@@ -1,1 +1,31 @@
 START m_s101_p1_P
+DONE m_s101_p1_P 242.9s
+START m_s101_p2_P
+DONE m_s101_p2_P 237.0s
+START m_s101_p3_P
+DONE m_s101_p3_P 232.6s
+START m_s101_p4_P
+DONE m_s101_p4_P 234.5s
+START m_s101_p0_re_gnull_K3
+DONE m_s101_p0_re_gnull_K3 129.0s
+START m_s102_p1_Q
+DONE m_s102_p1_Q 234.9s
+START m_s102_p2_Q
+DONE m_s102_p2_Q 235.2s
+START m_s102_p3_Q
+DONE m_s102_p3_Q 227.1s
+START m_s102_p4_Q
+DONE m_s102_p4_Q 231.5s
+START m_s103_p1_H
+DONE m_s103_p1_H 231.6s
+START m_s102_p0_re_g_K5
+DONE m_s102_p0_re_g_K5 103.7s
+START m_s103_p2_H
+DONE m_s103_p2_H 237.4s
+START m_s103_p3_H
+DONE m_s103_p3_H 235.7s
+START m_s103_p4_H
+DONE m_s103_p4_H 235.3s
+START m_s103_p0_re_g_K3
+DONE m_s103_p0_re_g_K3 102.9s
+START m_s103_p0_re_gX_K5

@@ -105,7 +105,7 @@ if os.path.exists('results/tables/exploration.md'):
 if os.path.exists('results/tables/k_variant.md'):
     w('## Donor-averaged ghosts (K variant, declared before the test)')
     w()
-    w(open('results/tables/k_variant.md').read().strip())
+    w('\n'.join(open('results/tables/k_variant.md').read().split('\n')[2:]).strip())
     w()
 open(OUT, 'w').write('\n'.join(L) + '\n')
 
