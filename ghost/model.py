@@ -49,6 +49,8 @@ class Block(nn.Module):
 
     def forward(self, x):
         x = x + self.attn(self.ln1(x))
+        if getattr(self, 'attn_only', False):
+            return x
         x = x + self.mlp(self.ln2(x))
         return x
 
@@ -57,6 +59,7 @@ class TinyGPT(nn.Module):
     def __init__(self, n_layer=2, d=128, n_head=4, vocab=tasks.N_TOK, max_len=tasks.TOTAL_LEN):
         super().__init__()
         self.n_layer, self.d, self.n_head = n_layer, d, n_head
+        self.attn_only = False  # diagnostic: drop every MLP at inference time
         self.wte = nn.Embedding(vocab, d)
         self.wpe = nn.Embedding(max_len, d)
         self.blocks = nn.ModuleList([Block(d, n_head) for _ in range(n_layer)])

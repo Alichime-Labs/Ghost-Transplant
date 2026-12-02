@@ -77,11 +77,13 @@ def sum_sd(terms):
     return out
 
 
-def combine_weights(base_sd, terms, scale, ref=None, noise_seed=None):
+def combine_weights(base_sd, terms, scale, ref=None, noise_seed=None, basis=None, bdir=None):
     """Return base + scale*u with u = sum(coef*weights) or Gaussian noise.
 
-    If ref is given, each tensor of u is rescaled to the norm of the
-    corresponding tensor of ref. Returns float32 tensors.
+    If basis is given, u is projected per tensor onto the orthogonal complement
+    of the span of those vectors (the projection is applied before norm
+    matching). If ref is given, each tensor of u is then rescaled to the norm of
+    the corresponding tensor of ref. Returns float32 tensors.
     """
     if noise_seed is not None:
         gen = torch.Generator().manual_seed(int(noise_seed))
@@ -89,6 +91,23 @@ def combine_weights(base_sd, terms, scale, ref=None, noise_seed=None):
              for k, v in base_sd.items()}
     else:
         u = sum_sd(terms)
+    if bdir:
+        # keep only the component of u that agrees with the shared B update
+        for k in list(u):
+            d = bdir[k].float().reshape(-1)
+            dd = float(d @ d) + 1e-24
+            x = u[k].float().reshape(-1)
+            u[k] = ((x @ d) / dd * d).reshape(u[k].shape)
+    if basis:
+        for k in list(u):
+            vecs = [b[k].float().reshape(-1) for b in basis]
+            x = u[k].float().reshape(-1)
+            for _ in range(2):  # re-orthogonalise once for stability
+                for v in vecs:
+                    nv = v.norm()
+                    if float(nv) > 0:
+                        x = x - (x @ v) / (nv * nv) * v
+            u[k] = x.reshape(u[k].shape)
     if ref is not None:
         for k in u:
             rn = ref[k].float().norm()
@@ -222,8 +241,16 @@ def execute_relearn(spec, root):
                 ref = sum_sd([(load_sd(run_dir_for(root, rid)), c)
                               for rid, c in src['norm_ref_terms']])
             terms = [(load_sd(run_dir_for(root, rid)), c) for rid, c in src.get('terms', [])]
+            basis = None
+            if src.get('project'):
+                basis = [sum_sd([(load_sd(run_dir_for(root, rid)), c) for rid, c in vec])
+                         for vec in src['project']]
+            bdir = None
+            if src.get('bdir'):
+                bdir = sum_sd([(load_sd(run_dir_for(root, rid)), c) for rid, c in src['bdir']])
             weights = combine_weights(base_sd, terms, src.get('scale', 1.0),
-                                      ref=ref, noise_seed=src.get('noise_seed'))
+                                      ref=ref, noise_seed=src.get('noise_seed'),
+                                      basis=basis, bdir=bdir)
             model.load_state_dict(weights)
         else:
             model.load_state_dict(base_sd)
@@ -238,6 +265,16 @@ def execute_relearn(spec, root):
     eval_n_final = spec.get('eval_n_final', 512)
     if state is None:
         log['step0'] = {k: evaluate(model, k, ev_seed, split, eval_n_final) for k in eval_ops}
+        if spec.get('ablate'):
+            for mode in ('attn_only', 'mlp_only'):
+                for b in model.blocks:
+                    b.attn_only = (mode == 'attn_only')
+                    b.mlp_disabled = (mode == 'mlp_only')
+                log.setdefault('ablation', {})[mode] = {
+                    k: evaluate(model, k, ev_seed, split, eval_n_final) for k in eval_ops}
+                for b in model.blocks:
+                    b.attn_only = False
+                    b.mlp_disabled = False
     max_steps = spec['max_steps']
     eval_every = spec.get('eval_every', 10)
     target = spec.get('target', 0.9)

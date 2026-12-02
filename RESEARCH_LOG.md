@@ -369,3 +369,35 @@ as a comparison arm built by rewriting the same manifest.
 
 **Pre-declared seeds.** controls/dose 201-202; development 211-213; confirmation 301-310. None
 of these was used in v1 (v1: 0,9,10 pilot; 21-23 dev; 101-110 test).
+
+## v2 results (shared W0)
+
+All numbers in this section are copied from `results/` by the scripts named next to them.
+
+### Positive control (seeds 201-202, `scripts/analyse_poscontrol.py`)
+
+H0 = W0+A, N0 = W0+C, R0 = W0+C (different data). Transplant H0-N0 into R0 at lambda=1.0:
+A accuracy at step 0 83.8% and 69.3% (R0: 0.0%), relearning in 5 steps against 260 and 500+
+for R0; norm-matched noise at the same lambda: A@0 0.0%, 150-280 steps. At lambda=0.5 the
+transplant gave 0.0% A@0 (40-45 steps), at 1.5 it overshot (2-7% A@0). The pipeline recovers a
+skill when the skill is in the vector.
+
+### Dev lambda selection (seeds 211-213, `scripts/select_lambda.py`)
+
+Selected: g 1.0, noise 0.5, g_X 0.25, g_null 0.25 (all with 0.0 pp B drop at step 0; at
+lambda=1.0 the controls destroy B: noise -63 pp, g_X -97.8 pp, g_null -99.9 pp).
+
+### Main run (seeds 301-310, `scripts/analyse_main.py`)
+
+H0 PASS (H 132 vs N 282 median steps, ratio 0.42, CI 0.35-0.60). H1 FAIL, H2 FAIL:
+
+See `results/analysis_v2/` for the table, decision output and plots; the summary table is
+reproduced in README.md.
+
+### Ladder (seeds 301-310, `scripts/analyse_ladder.py`)
+
+See `results/ladder/ladder.md`.
+
+### Dose (seeds 201-202, `scripts/analyse_dose.py`)
+
+See `results/dose/dose.md` and `results/dose/dose_curve.png`.

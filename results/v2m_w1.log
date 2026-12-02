@@ -1,0 +1,67 @@
+START v2_s301_p0_H
+DONE v2_s301_p0_H 213.0s
+START v2_s301_p0_R
+DONE v2_s301_p0_R 205.9s
+START v2_s301_p0_re_g
+DONE v2_s301_p0_re_g 126.2s
+START v2_s302_p0_W0
+DONE v2_s302_p0_W0 0.0s
+START v2_s302_p0_Q
+DONE v2_s302_p0_Q 214.6s
+START v2_s303_p0_P
+DONE v2_s303_p0_P 206.3s
+START v2_s302_p0_re_N
+DONE v2_s302_p0_re_N 113.2s
+START v2_s303_p0_re_H
+DONE v2_s303_p0_re_H 80.4s
+START v2_s302_p0_re_gnull
+DONE v2_s302_p0_re_gnull 153.1s
+START v2_s303_p0_re_gX
+DONE v2_s303_p0_re_gX 149.2s
+START v2_s304_p0_N
+DONE v2_s304_p0_N 230.7s
+START v2_s306_p0_W0
+DONE v2_s306_p0_W0 0.0s
+START v2_s306_p0_Q
+DONE v2_s306_p0_Q 209.5s
+START v2_s304_p0_re_R
+DONE v2_s304_p0_re_R 156.5s
+START v2_s304_p0_re_noise
+DONE v2_s304_p0_re_noise 133.6s
+START v2_s305_p0_H
+DONE v2_s305_p0_H 208.6s
+START v2_s305_p0_R
+DONE v2_s305_p0_R 221.7s
+START v2_s305_p0_re_g
+DONE v2_s305_p0_re_g 113.4s
+START v2_s306_p0_re_N
+DONE v2_s306_p0_re_N 156.1s
+START v2_s306_p0_re_gnull
+DONE v2_s306_p0_re_gnull 200.3s
+START v2_s307_p0_P
+DONE v2_s307_p0_P 219.0s
+START v2_s308_p0_N
+DONE v2_s308_p0_N 214.0s
+START v2_s307_p0_re_H
+DONE v2_s307_p0_re_H 63.4s
+START v2_s307_p0_re_gX
+DONE v2_s307_p0_re_gX 199.7s
+START v2_s308_p0_re_R
+DONE v2_s308_p0_re_R 136.7s
+START v2_s308_p0_re_noise
+DONE v2_s308_p0_re_noise 152.1s
+START v2_s309_p0_H
+DONE v2_s309_p0_H 176.6s
+START v2_s309_p0_R
+DONE v2_s309_p0_R 96.9s
+START v2_s309_p0_re_g
+DONE v2_s309_p0_re_g 126.5s
+START v2_s310_p0_W0
+DONE v2_s310_p0_W0 0.0s
+START v2_s310_p0_Q
+DONE v2_s310_p0_Q 220.5s
+START v2_s310_p0_re_N
+DONE v2_s310_p0_re_N 71.9s
+START v2_s310_p0_re_gnull
+DONE v2_s310_p0_re_gnull 184.6s
+shard finished

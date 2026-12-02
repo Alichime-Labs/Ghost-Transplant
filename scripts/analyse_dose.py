@@ -1,83 +1,92 @@
-"""Dose-response analysis: A accuracy retained in H_d, relearning speed of H_d and of R+g_d."""
-import argparse, json, os
+"""Dose-response of transplantability (v2, seeds 201-202).
+
+For each forgetting dose d (number of B steps after A): H_d = A then B for d steps,
+N_d = C then B for d steps, g_d = H_d - N_d, R = C then B (600 steps, different data).
+The transplant R + lambda*g_d is compared with the norm-matched noise control at the same lambda.
+Two lambdas are reported: lambda=1.0 (maximum step-0 transfer, but it overwrites B) and
+lambda=0.1 (B preserved at step 0).
+"""
+import glob, json, os, re
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ap = argparse.ArgumentParser()
-ap.add_argument('--manifest', default='manifests/dose.jsonl')
-ap.add_argument('--root', default='results/runs')
-ap.add_argument('--out', default='results/dose')
-a = ap.parse_args()
-os.makedirs(a.out, exist_ok=True)
-specs = [json.loads(l) for l in open(a.manifest) if l.strip()]
-doses = sorted({int(sp['run_id'].split('_Hd')[-1]) for sp in specs if '_Hd' in sp['run_id']})
+ROOT = 'results/runs'
+OUT = 'results/dose'
+os.makedirs(OUT, exist_ok=True)
+DOSES = [0, 25, 50, 100, 200, 400, 600]
+SEEDS = [201, 202]
+LAMS = {1.0: '', 0.1: '_l0.1'}
 
 
-def rl(rid):
-    fp = os.path.join(a.root, rid, 'relearn_log.json')
-    return json.load(open(fp)) if os.path.exists(fp) else None
-
-
-def tr(rid):
-    fp = os.path.join(a.root, rid, 'train_log.json')
+def log(rid):
+    fp = os.path.join(ROOT, rid, 'relearn_log.json')
     return json.load(open(fp)) if os.path.exists(fp) else None
 
 
 rows = []
-for s in sorted({sp['exp_seed'] for sp in specs}):
-    pre = f'v2_s{s}_p0'
-    for d in doses:
-        h = tr(f'{pre}_Hd{d}')
-        nd = tr(f'{pre}_Nd{d}')
-        hr = rl(f'{pre}_re_Hd{d}')
-        tg = rl(f'{pre}_re_g_d{d}')
-        nz = rl(f'{pre}_re_noise_d{d}')
-        if not (h and hr and tg):
-            continue
-        rows.append({'seed': s, 'dose': d,
-                     'A_H': h['final']['runsum']['exact'] * 100,
-                     'A_N': nd['final']['runsum']['exact'] * 100 if nd else None,
-                     'H_steps': hr['steps_to_target'], 'H_cens': hr['censored'],
-                     'g_steps': tg['steps_to_target'], 'g_cens': tg['censored'],
-                     'g_A0': tg['step0']['runsum']['exact'] * 100,
-                     'g_B0': tg['step0']['add3']['exact'] * 100,
-                     'noise_steps': nz['steps_to_target'] if nz else None})
-json.dump(rows, open(f'{a.out}/dose_rows.json', 'w'), indent=1)
-L = ['# Forgetting dose scan', '',
-     'H_d = A then B for d steps; N_d = C then B for d steps; g_d = H_d - N_d; transplant at',
-     'lambda=1.0 into R (C then B, 600 steps, different data).', '',
-     '| dose | H A after B (%) | H relearn steps | g relearn steps | g A@0 (%) | noise steps |',
-     '|---|---|---|---|---|---|']
-for d in doses:
-    v = [r for r in rows if r['dose'] == d]
-    if not v:
-        continue
-    def med(k):
-        xs = [r[k] for r in v if r[k] is not None]
-        return np.median(xs) if xs else float('nan')
-    L.append(f"| {d} | {med('A_H'):.1f} | {med('H_steps'):.0f} | {med('g_steps'):.0f} | "
-             f"{med('g_A0'):.1f} | {med('noise_steps'):.0f} |")
-open(f'{a.out}/dose.md', 'w').write('\n'.join(L) + '\n')
-print('\n'.join(L))
-if rows:
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
-    for s in sorted({r['seed'] for r in rows}):
-        v = [r for r in rows if r['seed'] == s]
-        ax[0].plot([r['dose'] for r in v], [r['A_H'] for r in v], 'o-', label=f'seed {s}')
-        ax[0].plot([r['dose'] for r in v], [r['g_A0'] for r in v], 's--', alpha=0.6)
-        ax[1].plot([r['dose'] for r in v], [r['H_steps'] for r in v], 'o-', label='H')
-        ax[1].plot([r['dose'] for r in v], [r['g_steps'] for r in v], 's-', label='R+g')
-        ax[1].plot([r['dose'] for r in v], [r['noise_steps'] for r in v], '^--', label='R+noise')
-    ax[0].set_xlabel('B steps after A (forgetting dose)')
-    ax[0].set_ylabel('A exact accuracy (%)')
-    ax[0].set_title('solid: H_d after B; dashed: transplant at step 0')
-    ax[1].set_xlabel('B steps after A')
-    ax[1].set_ylabel('steps to 90% on A')
-    ax[1].set_title('relearning speed')
-    ax[1].legend(fontsize=7)
-    ax[0].legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(f'{a.out}/dose_curve.png', dpi=130)
-print('wrote', a.out)
+for d in DOSES:
+    for lam, suf in LAMS.items():
+        rec = {'dose': d, 'lambda': lam}
+        for s in SEEDS:
+            H = log(f'v2_s{s}_p0_re_Hd{d}')
+            g = log(f'v2_s{s}_p0_re_g_d{d}{suf}')
+            n = log(f'v2_s{s}_p0_re_noise_d{d}{suf}')
+            rec[f'H_{s}'] = None if H is None else {
+                'steps': H['steps_to_target'], 'A0': H['step0']['runsum']['exact'] * 100}
+            rec[f'g_{s}'] = None if g is None else {
+                'steps': g['steps_to_target'], 'A0': g['step0']['runsum']['exact'] * 100,
+                'B0': g['step0']['add3']['exact'] * 100}
+            rec[f'noise_{s}'] = None if n is None else {
+                'steps': n['steps_to_target'], 'A0': n['step0']['runsum']['exact'] * 100,
+                'B0': n['step0']['add3']['exact'] * 100}
+        rows.append(rec)
+json.dump(rows, open(f'{OUT}/dose_rows.json', 'w'), indent=1)
+
+
+def agg(rec, key, field):
+    vals = [rec[f'{key}_{s}'][field] for s in SEEDS if rec.get(f'{key}_{s}') is not None]
+    return float(np.mean(vals)) if vals else float('nan')
+
+
+lines = ['# Forgetting dose (v2, seeds 201-202, exploratory)', '',
+         'H_d learned A then B for d steps; g_d = H_d - N_d; transplanted into R at lambda.',
+         'Censored runs count as 500 steps.', '']
+for lam in LAMS:
+    lines += [f'## lambda = {lam}', '',
+              '| dose | H relearn steps | H A@0 (pp) | g transplant steps | g A@0 (pp) | g B@0 (pp) | noise steps | noise B@0 (pp) |',
+              '|---|---|---|---|---|---|---|---|']
+    for rec in [r for r in rows if r['lambda'] == lam]:
+        hs = [rec[f'H_{s}']['steps'] for s in SEEDS if rec.get(f'H_{s}')]
+        gs = [rec[f'g_{s}']['steps'] for s in SEEDS if rec.get(f'g_{s}')]
+        ns = [rec[f'noise_{s}']['steps'] for s in SEEDS if rec.get(f'noise_{s}')]
+        fmt = lambda v: '-'.join(str(x) for x in v) if v else '-'
+        lines.append(f"| {rec['dose']} | {fmt(hs)} | {agg(rec, 'H', 'A0'):.1f} | {fmt(gs)} | "
+                     f"{agg(rec, 'g', 'A0'):.1f} | {agg(rec, 'g', 'B0'):.1f} | {fmt(ns)} | "
+                     f"{agg(rec, 'noise', 'B0'):.1f} |")
+    lines.append('')
+open(f'{OUT}/dose.md', 'w').write('\n'.join(lines))
+
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.6))
+for ax, (field, ylab, title) in zip(
+        axes,
+        [('A0', 'A accuracy at step 0 (%)', 'Skill present right after the transplant'),
+         ('B0', 'B accuracy at step 0 (%)', 'Collateral damage to the kept skill B'),
+         ('steps', 'steps to relearn A (censored = 500)', 'Relearning speed')]):
+    for lam, style in [(1.0, '-o'), (0.1, '--s')]:
+        for key, colour in [('g', 'tab:red'), ('noise', 'tab:gray')]:
+            ys = [agg(r, key, field) for r in rows if r['lambda'] == lam]
+            ax.plot(DOSES, ys, style, color=colour, alpha=1.0 if key == 'g' else 0.55,
+                    label=f"{key} (lambda={lam})")
+    ax.axhline(100, color='k', lw=0.5, ls=':')
+    ax.set_xlabel('forgetting dose (B steps after A)')
+    ax.set_ylabel(ylab)
+    ax.set_title(title, fontsize=9)
+    ax.legend(fontsize=6.5)
+axes[0].plot(DOSES, [agg(r, 'H', 'A0') for r in rows if r['lambda'] == 1.0], '-^',
+             color='tab:blue', label='H (donor, no transplant)')
+axes[0].legend(fontsize=6.5)
+fig.tight_layout()
+fig.savefig(f'{OUT}/dose_curve.png', dpi=160)
+print('\n'.join(lines))
