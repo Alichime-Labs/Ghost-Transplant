@@ -1,3 +1,27 @@
 START v2f_s412_p0_W0
 DONE v2f_s412_p0_W0 0.0s
 START v2f_s412_p0_Q
+DONE v2f_s412_p0_Q 210.4s
+START v2f_s411_p0_P
+DONE v2f_s411_p0_P 216.5s
+START v2f_s413_p0_H
+DONE v2f_s413_p0_H 216.0s
+START v2f_s411_p0_re_g
+DONE v2f_s411_p0_re_g 68.2s
+START v2f_s412_p0_re_noise
+DONE v2f_s412_p0_re_noise 153.7s
+START v2f_s413_p0_R
+DONE v2f_s413_p0_R 274.4s
+START v2f_s413_p0_re_g_gated
+DONE v2f_s413_p0_re_g_gated 61.4s
+START v2f_s414_p0_N
+DONE v2f_s414_p0_N 288.8s
+START v2f_s415_p0_P
+DONE v2f_s415_p0_P 303.0s
+START v2f_s414_p0_re_R
+DONE v2f_s414_p0_re_R 143.7s
+START v2f_s414_p0_re_H_tp
+DONE v2f_s414_p0_re_H_tp 121.1s
+START v2f_s415_p0_re_g
+DONE v2f_s415_p0_re_g 118.6s
+shard finished

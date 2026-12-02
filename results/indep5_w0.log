@@ -1,0 +1,93 @@
+START v2_s302_p0_P_indep
+DONE v2_s302_p0_P_indep 187.8s
+START v2_s302_p0_Q_indep
+DONE v2_s302_p0_Q_indep 51.7s
+START v2_s302_p0_R_indep
+DONE v2_s302_p0_R_indep 174.4s
+START v2_s302_p0_re_R_indep
+DONE v2_s302_p0_re_R_indep 114.6s
+START v2_s302_p0_re_H_indep
+DONE v2_s302_p0_re_H_indep 64.1s
+START v2_s302_p0_re_N_indep
+DONE v2_s302_p0_re_N_indep 103.6s
+START v2_s302_p0_re_g_indep
+DONE v2_s302_p0_re_g_indep 124.5s
+START v2_s302_p0_re_noise_indep
+DONE v2_s302_p0_re_noise_indep 76.8s
+START v2_s302_p0_re_gX_indep
+DONE v2_s302_p0_re_gX_indep 105.7s
+START v2_s302_p0_re_gnull_indep
+DONE v2_s302_p0_re_gnull_indep 87.0s
+START v2_s303_p0_H_indep
+DONE v2_s303_p0_H_indep 183.2s
+START v2_s303_p0_N_indep
+DONE v2_s303_p0_N_indep 181.0s
+START v2_s303_p0_P_indep
+DONE v2_s303_p0_P_indep 151.7s
+START v2_s303_p0_Q_indep
+DONE v2_s303_p0_Q_indep 155.7s
+START v2_s303_p0_R_indep
+DONE v2_s303_p0_R_indep 93.8s
+START v2_s303_p0_re_R_indep
+DONE v2_s303_p0_re_R_indep 63.3s
+START v2_s303_p0_re_H_indep
+DONE v2_s303_p0_re_H_indep 28.2s
+START v2_s303_p0_re_N_indep
+DONE v2_s303_p0_re_N_indep 46.2s
+START v2_s303_p0_re_g_indep
+DONE v2_s303_p0_re_g_indep 58.1s
+START v2_s303_p0_re_noise_indep
+DONE v2_s303_p0_re_noise_indep 57.9s
+START v2_s303_p0_re_gX_indep
+DONE v2_s303_p0_re_gX_indep 49.3s
+START v2_s303_p0_re_gnull_indep
+DONE v2_s303_p0_re_gnull_indep 49.4s
+START v2_s304_p0_H_indep
+DONE v2_s304_p0_H_indep 85.8s
+START v2_s304_p0_N_indep
+DONE v2_s304_p0_N_indep 85.1s
+START v2_s304_p0_P_indep
+DONE v2_s304_p0_P_indep 85.3s
+START v2_s304_p0_Q_indep
+DONE v2_s304_p0_Q_indep 85.6s
+START v2_s304_p0_R_indep
+DONE v2_s304_p0_R_indep 85.1s
+START v2_s304_p0_re_R_indep
+DONE v2_s304_p0_re_R_indep 46.5s
+START v2_s304_p0_re_H_indep
+DONE v2_s304_p0_re_H_indep 25.7s
+START v2_s304_p0_re_N_indep
+DONE v2_s304_p0_re_N_indep 62.5s
+START v2_s304_p0_re_g_indep
+DONE v2_s304_p0_re_g_indep 48.5s
+START v2_s304_p0_re_noise_indep
+DONE v2_s304_p0_re_noise_indep 88.6s
+START v2_s304_p0_re_gX_indep
+DONE v2_s304_p0_re_gX_indep 88.3s
+START v2_s304_p0_re_gnull_indep
+DONE v2_s304_p0_re_gnull_indep 88.4s
+START v2_s305_p0_H_indep
+DONE v2_s305_p0_H_indep 153.7s
+START v2_s305_p0_N_indep
+DONE v2_s305_p0_N_indep 175.9s
+START v2_s305_p0_P_indep
+DONE v2_s305_p0_P_indep 175.1s
+START v2_s305_p0_Q_indep
+DONE v2_s305_p0_Q_indep 182.7s
+START v2_s305_p0_R_indep
+DONE v2_s305_p0_R_indep 179.4s
+START v2_s305_p0_re_R_indep
+DONE v2_s305_p0_re_R_indep 106.7s
+START v2_s305_p0_re_H_indep
+DONE v2_s305_p0_re_H_indep 63.7s
+START v2_s305_p0_re_N_indep
+DONE v2_s305_p0_re_N_indep 94.2s
+START v2_s305_p0_re_g_indep
+DONE v2_s305_p0_re_g_indep 95.8s
+START v2_s305_p0_re_noise_indep
+DONE v2_s305_p0_re_noise_indep 92.8s
+START v2_s305_p0_re_gX_indep
+DONE v2_s305_p0_re_gX_indep 96.9s
+START v2_s305_p0_re_gnull_indep
+DONE v2_s305_p0_re_gnull_indep 104.4s
+shard finished

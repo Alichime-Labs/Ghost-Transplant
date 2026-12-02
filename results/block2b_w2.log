@@ -1,0 +1,19 @@
+START v2g_s411_p0_N
+DONE v2g_s411_p0_N 302.4s
+START v2g_s412_p0_N
+DONE v2g_s412_p0_N 312.1s
+START v2g_s411_p0_re_R
+DONE v2g_s411_p0_re_R 238.6s
+START v2g_s411_p0_re_noise_sg
+DONE v2g_s411_p0_re_noise_sg 230.6s
+START v2g_s411_p0_re_gnull_sg
+DONE v2g_s411_p0_re_gnull_sg 130.6s
+START v2g_s413_p0_N
+DONE v2g_s413_p0_N 303.1s
+START v2g_s414_p0_N
+DONE v2g_s414_p0_N 275.5s
+START v2g_s412_p0_re_R
+DONE v2g_s412_p0_re_R 152.8s
+START v2g_s412_p0_re_noise_sg
+DONE v2g_s412_p0_re_noise_sg 152.2s
+START v2g_s412_p0_re_gnull_sg

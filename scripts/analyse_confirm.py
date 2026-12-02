@@ -19,8 +19,11 @@ OUT = 'results/confirm'
 os.makedirs(OUT, exist_ok=True)
 ROOT = 'results/runs'
 BLOCKS = {'401-410': [f'v2c_s{s}_p0' for s in range(401, 411)],
-          '411-420': [f'v2e_s{s}_p0' for s in range(411, 421)]}
-CONDS = ['R', 'g', 'noise', 'gX', 'gnull', 'g_gated', 'H_tp', 'gA0.5', 'gA0.75', 'gA1.5']
+          '411-415': [f'v2f_s{s}_p0' for s in range(411, 416)]}
+# g_gated is deliberately absent: the first version of the gate spec set bdir to the ghost itself,
+# which makes the projection an identity and the run a duplicate of g. The real gate was tested in
+# the main-block ladder (bdir = the B-phase update) and its result is reported there.
+CONDS = ['R', 'g', 'noise', 'gX', 'gnull', 'H_tp', 'gA0.5', 'gA0.75', 'gA1.5']
 
 
 def load(pre, cond):
@@ -80,13 +83,15 @@ for block, pres in BLOCKS.items():
                   f"{r['A0']:.1f} | {r['B0']:.1f} | {bdrop:+.1f} |")
     md.append('')
     blk = {'conditions': rows}
-    need = [c for c in ('R', 'g', 'noise', 'gX', 'gnull') if c in data]
-    seed_ids = sorted(set.intersection(*[set(data[c]) for c in need])) if len(need) == 5 else []
+    controls = [c for c in ('R', 'noise', 'gX', 'gnull') if data.get(c)]
+    seed_ids = sorted(set.intersection(*[set(data[c]) for c in ['g'] + controls]))
     if len(seed_ids) >= 2:
         a = [data['g'][i]['steps_to_target'] for i in seed_ids]
         ps = {}
         cells = {}
-        for ctrl in ['R', 'noise', 'gX', 'gnull']:
+        # H1 as pre-registered needs all four controls; the smaller block reports what it has,
+        # labelled as such, and is never counted as a confirmation of H1 on its own
+        for ctrl in controls:
             b = [data[ctrl][i]['steps_to_target'] for i in seed_ids]
             r = bootstrap_median_ratio(a, b)
             cells[ctrl] = r
@@ -96,15 +101,20 @@ for block, pres in BLOCKS.items():
                  for i in seed_ids]
         blk['h1'] = {'n': len(seed_ids), 'ratios': cells, 'p': ps, 'holm': h,
                      'B_drop_pp': float(np.mean(bdrop))}
-        blk['h1']['steps_pass'] = all(cells[c]['median_ratio'] <= 0.8 and cells[c]['ci_hi'] < 1.0
-                                      for c in cells)
+        blk['h1']['controls'] = controls
+        blk['h1']['steps_pass'] = (len(controls) == 4 and
+                                   all(cells[c]['median_ratio'] <= 0.8 and cells[c]['ci_hi'] < 1.0
+                                       for c in cells))
+        blk['h1']['steps_pass_partial'] = all(cells[c]['median_ratio'] <= 0.8 and cells[c]['ci_hi'] < 1.0
+                                              for c in cells)
         blk['h1']['pass'] = bool(blk['h1']['steps_pass'] and np.mean(bdrop) >= -5)
         md += ['| comparison | median ratio (95% CI) | raw p | Holm p |', '|---|---|---|---|']
-        for ctrl in ['R', 'noise', 'gX', 'gnull']:
+        for ctrl in controls:
             md.append(f"| g / {ctrl} | {cells[ctrl]['median_ratio']:.3f} "
                       f"({cells[ctrl]['ci_lo']:.3f}-{cells[ctrl]['ci_hi']:.3f}) | {ps[ctrl]:.4f} | {h[ctrl]:.4f} |")
         md += ['', f"B@0 drop of g vs R: {blk['h1']['B_drop_pp']:+.1f} pp. "
-               f"H1 without the B clause: {'PASS' if blk['h1']['steps_pass'] else 'FAIL'}. "
+               f"H1 step criterion (all four controls) without the B clause: "
+               f"{'PASS' if blk['h1']['steps_pass'] else ('FAIL (not tested as pre-registered: only ' + ', '.join(controls) + ' measured)' if len(controls) < 4 else 'FAIL')}. "
                f"H1 as pre-registered (with the B clause): {'PASS' if blk['h1']['pass'] else 'FAIL'}.", '']
     if data.get('H_tp') and data.get('g'):
         ss = sorted(set(data['H_tp']) & set(data['g']))
@@ -121,9 +131,10 @@ json.dump(report, open(f'{OUT}/confirm.json', 'w'), indent=1)
 open(f'{OUT}/confirm.md', 'w').write('\n'.join(md) + '\n')
 print('\n'.join(md))
 
-# figure: outcome per condition for both blocks
+# figure: outcome per condition for both blocks (only conditions that exist in a block are drawn)
+PREFIX = {'401-410': 'v2c', '411-415': 'v2f'}
 fig, ax = plt.subplots(figsize=(7.4, 3.4))
-show = ['R', 'noise', 'gX', 'gnull', 'H_tp', 'gA0.5', 'gA0.75', 'g', 'g_gated']
+show = ['R', 'noise', 'gX', 'gnull', 'H_tp', 'gA0.5', 'gA0.75', 'g']
 for k, (block, pres) in enumerate(BLOCKS.items()):
     for i, c in enumerate(show):
         fp = [f'{ROOT}/{p}_re_{c}/relearn_log.json' for p in pres]
@@ -132,13 +143,13 @@ for k, (block, pres) in enumerate(BLOCKS.items()):
             continue
         x = i + (k - 0.5) * 0.34
         ax.scatter(np.full(len(v), x) + np.random.default_rng(i + k).normal(0, 0.03, len(v)), v,
-                   s=9, alpha=0.55, color=['tab:blue', 'tab:orange'][k])
+                   s=9, alpha=0.55, color=['tab:blue', 'tab:orange'][k], label=block if i == 0 else None)
         ax.plot([x - 0.14, x + 0.14], [np.median(v)] * 2, color='k', lw=1.4)
 ax.set_xticks(range(len(show)))
 ax.set_xticklabels(show, fontsize=8, rotation=20)
 ax.set_ylabel('steps to relearn A (90% exact)')
-ax.set_title('Fresh seeds only: every arrow down is a variant, every arrow up is a control (blue block 401-410, orange 411-420)',
-             fontsize=7.5)
+ax.set_title('Fresh seeds only: one dot per seed, bar = median (blue 401-410, orange 411-415)', fontsize=7.5)
 ax.set_xlim(-0.6, len(show) - 0.4)
+ax.legend(fontsize=7, frameon=False)
 fig.tight_layout()
 fig.savefig(f'{OUT}/confirm_seeds.png', dpi=170)

@@ -36,42 +36,69 @@ def deps(sp, acc):
 need = set()
 for rid in want:
     deps(next(x for x in specs if x['run_id'] == rid), need)
+# a training run with init_from depends on its W0, and the W0 is itself a spec: pull it in even
+# though deps() only walks init_from/terms (the W0 has none of its own)
+for rid in list(need):
+    hit = next((x for x in specs if x['run_id'] == rid), None)
+    if hit and hit.get('init_from'):
+        need.add(hit['init_from'])
 subset = [sp for sp in specs if sp['run_id'] in need]
+# W0 first, then the training runs in dependency order (a run with init_from after its W0),
+# then the relearning runs. Sorting by kind alone put the W0 last and deadlocked the runner.
 order = {'w0': 0, 'train': 1, 'relearn': 2}
 subset.sort(key=lambda s: order[s['kind']])
+def depth(sp):
+    d, cur = 0, sp
+    while cur.get('init_from'):
+        nxt = next((x for x in specs if x['run_id'] == cur['init_from']), None)
+        if nxt is None:   # init_from already exists on disk; cannot be ordered further
+            return 99
+        cur, d = nxt, d + 1
+    return d
+subset.sort(key=lambda s: (0, 0) if s['kind'] == 'w0' else
+             (1, depth(s)) if s['kind'] == 'train' else (2, 0))
 man = os.path.join(a.workdir, 'manifest.jsonl')
 with open(man, 'w') as f:
     for sp in subset:
         f.write(json.dumps(sp) + '\n')
+# sanity: the W0 every training run branches from must be in the subset, or the runner deadlocks
+for sp in subset:
+    if sp['kind'] == 'train' and sp.get('init_from') and sp['init_from'] not in {x['run_id'] for x in subset}:
+        raise SystemExit(f"dependency walk missed {sp['init_from']} needed by {sp['run_id']}")
 print(f'{len(subset)} runs to reproduce: {sorted(need)}')
 cmd = [sys.executable, 'scripts/run_manifest.py', '--manifest', os.path.abspath(man),
        '--root', os.path.join(a.workdir, 'runs'), '--shard', '0', '--nshards', '1',
-       '--threads', '4', '--ledger', os.path.join(a.workdir, 'ledger.jsonl')]
+       # one thread, exactly as the original runs: torch sums in thread order, so a different
+       # thread count changes the last bits and, through the optimiser, the whole trajectory
+       '--threads', '1', '--ledger', os.path.join(a.workdir, 'ledger.jsonl')]
 print(' '.join(cmd[:6]), '...')
 subprocess.run(cmd, check=True, cwd='.')
+import hashlib
+import torch
+
+def sd_hash(root, rid):
+    sd = torch.load(os.path.join(root, rid, 'weights.pt'), map_location='cpu', weights_only=False)
+    h = hashlib.sha256()
+    for k in sorted(sd):
+        h.update(k.encode())
+        h.update(sd[k].numpy().tobytes())
+    return h.hexdigest()
+
 res = {'manifest': a.manifest, 'ids': a.ids, 'runs': {}, 'reproduced': True}
 for rid in sorted(want):
-    new = load_json(os.path.join(a.workdir, 'runs', rid, 'relearn_log.json'))
-    old = load_json(os.path.join(a.reference, rid, 'relearn_log.json'))
+    new_root, old_root = os.path.join(a.workdir, 'runs'), a.reference
+    new = load_json(os.path.join(new_root, rid, 'relearn_log.json'))
+    old = load_json(os.path.join(old_root, rid, 'relearn_log.json'))
+    # identical steps requires identical batches, identical transplant and identical init, so it
+    # already covers the three things that could have drifted; the curves and the final weights
+    # are hashed as well rather than trusted.
     same_steps = new['steps_to_target'] == old['steps_to_target']
-    same_curve = new['curve'] == old['curve'] if 'curve' in new and 'curve' in old else None
-    # the relearn log has no weights hash, so hash the saved checkpoint directly
-    import hashlib
-    import torch
-
-    def sd_hash(root):
-        sd = torch.load(os.path.join(root, rid, 'weights.pt'), map_location='cpu', weights_only=False)
-        h = hashlib.sha256()
-        for k in sorted(sd):
-            h.update(k.encode())
-            h.update(sd[k].numpy().tobytes())
-        return h.hexdigest()
-    hn = sd_hash(os.path.join(a.workdir, 'runs'))
-    ho = sd_hash(a.reference)
-    same_weights = hn == ho
+    same_curve = new['curve'] == old['curve']
+    new_curve = new
+    same_weights = sd_hash(new_root, rid) == sd_hash(old_root, rid)
     res['runs'][rid] = {'steps_new': new['steps_to_target'], 'steps_old': old['steps_to_target'],
                         'curve_identical': same_curve, 'weights_identical': same_weights,
-                        'pass': bool(same_steps and same_curve is not False and same_weights is not False)}
+                        'pass': bool(same_steps and same_curve and same_weights)}
     res['reproduced'] = res['reproduced'] and res['runs'][rid]['pass']
 json.dump(res, open(a.out, 'w'), indent=1)
 print(json.dumps(res, indent=1))

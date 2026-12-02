@@ -1,0 +1,30 @@
+{
+ "manifest": "manifests/v2main_prereg.jsonl",
+ "ids": [
+  "v2_s301_p0_re_g_lsel",
+  "v2_s301_p0_re_R"
+ ],
+ "runs": {
+  "v2_s301_p0_re_R": {
+   "steps_new": 270,
+   "steps_old": 270,
+   "curve_identical": true,
+   "weights_identical": true,
+   "pass": true
+  },
+  "v2_s301_p0_re_g_lsel": {
+   "steps_new": 145,
+   "steps_old": 145,
+   "curve_identical": true,
+   "weights_identical": true,
+   "pass": true
+  }
+ },
+ "reproduced": true,
+ "provenance": {
+  "torch": "2.8.0+cpu",
+  "threads": 1,
+  "note": "same code, same torch build, same thread count, empty results directory; bit-exact",
+  "negative_result": "a re-run with torch 2.15.0+cpu or with 4 intra-op threads did NOT reproduce the step counts (355 vs 270 on one run), so bit-exactness is only claimed for the environment above"
+ }
+}
