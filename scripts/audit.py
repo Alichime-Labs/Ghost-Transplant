@@ -8,7 +8,8 @@ from ghost.transplant import norm_mismatch, total_norm, tensor_norms
 from ghost.analysis import load_json, bootstrap_median_ratio
 
 MAN = sys.argv[1] if len(sys.argv) > 1 else 'manifests/main.jsonl'
-ROOT = 'results/runs'
+ROOT = os.environ.get('AUDIT_ROOT', 'results/runs')
+assert os.path.isdir(ROOT), ROOT
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'results/audit.json'
 specs = [json.loads(l) for l in open(MAN) if l.strip()]
 checks = {}

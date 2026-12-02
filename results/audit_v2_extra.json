@@ -1,0 +1,25 @@
+{
+ "manifest": "manifests/v2audit.jsonl",
+ "root": "results/runs",
+ "noise_norms": {
+  "pass": true,
+  "n": 0,
+  "violations": []
+ },
+ "exact_init": {
+  "pass": true,
+  "mismatched": [],
+  "n": 0
+ },
+ "transplant_direction": {
+  "pass": true,
+  "checked": 20,
+  "violations": [],
+  "n": 0
+ },
+ "transplant_norms": {
+  "pass": true,
+  "violations": [],
+  "n": 0
+ }
+}

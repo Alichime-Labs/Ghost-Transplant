@@ -1,0 +1,111 @@
+{
+ "input_isolation": {
+  "pass": true,
+  "detail": {
+   "train_seeds": 80,
+   "eval_seeds": [
+    4343
+   ],
+   "overlapping_pairs": [],
+   "n_bad": 0,
+   "holdout_size": 50000
+  }
+ },
+ "identical_relearn_batches": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "step_counts_and_seeds": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "relearn_base_weights_exact": {
+  "pass": true,
+  "detail": {
+   "mismatched": [],
+   "n": 0
+  }
+ },
+ "control_norms_match": {
+  "pass": false,
+  "detail": {
+   "max_rel_mismatch": null,
+   "per_seed": {}
+  }
+ },
+ "weight_scale_reported": {
+  "pass": true,
+  "detail": {
+   "mean_ratio_to_R": null,
+   "per_seed": {}
+  }
+ },
+ "seed_independence": {
+  "pass": true,
+  "detail": {
+   "violations": []
+  }
+ },
+ "censoring_recorded": {
+  "pass": true,
+  "detail": {
+   "R_gated": [
+    0,
+    10
+   ],
+   "H_gated": [
+    0,
+    10
+   ],
+   "N_gated": [
+    0,
+    10
+   ],
+   "noise_gated": [
+    2,
+    10
+   ],
+   "gX_gated": [
+    0,
+    10
+   ],
+   "gnull_gated": [
+    1,
+    10
+   ]
+  }
+ },
+ "h1_censoring_sensitivity": {
+  "pass": true,
+  "detail": {
+   "noise": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "gX": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "R": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   },
+   "gnull": {
+    "n_pairs": 0,
+    "dropped_both_censored": 0,
+    "median_ratio": null,
+    "bootstrap": null
+   }
+  }
+ }
+}
